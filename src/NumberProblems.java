@@ -17,6 +17,11 @@ public class NumberProblems {
             System.out.println("7. Prime Number");
             System.out.println("8. Armstrong Number");
             System.out.println("9. Fibonacci Series");
+            System.out.println("10. Perfect Number");
+            System.out.println("11. Strong Number");
+            System.out.println("12. Count Number");
+            System.out.println("13. GCD / HCF");
+            System.out.println("14. Odd Even Sum");
             System.out.println("0. Exit");
             System.out.printf("Enter your choice : ");
             choice = in.nextInt();
@@ -89,6 +94,49 @@ public class NumberProblems {
                     System.out.printf("Enter how many numbers : ");
                     int n = in.nextInt();
                     fibonacciSeries(n);
+                }
+                case 10 -> {
+                    System.out.printf("Enter the number : ");
+                    int number = in.nextInt();
+                    if (perfectNumber(number)) {
+                        System.out.printf("%d is a perfect number ", number);
+                    } else {
+                        System.out.printf("%d is not a perfect number ", number);
+                    }
+                }
+                case 11 ->{
+                    System.out.printf("Enter the Number :");
+                    int number = in.nextInt();
+                    if (isStrong(number)){
+                        System.out.printf("%d is a Strong number ",number);
+                    }
+                    else System.out.printf("%d is not a strong number",number);
+                }
+
+                case 12 -> {
+                    System.out.printf("Enter the Number :");
+                    int number = in.nextInt();
+                    System.out.printf("the count digit of a %d is %d ",number,isCount(number));
+                }
+                case 13 -> {
+                    System.out.printf("Enter the first number : ");
+                    int number1 = in.nextInt();
+                    System.out.printf("Enter the second number : ");
+                    int number2 = in.nextInt();
+                    if (number1 == 0 && number2 == 0) {
+                        System.out.printf("GCD of 0 and 0 is not defined ");
+                    } else {
+                        System.out.printf("GCD of %d and %d is %d ", number1, number2, findGcd(number1, number2));
+                    }
+                }
+                case  14 ->{
+                    System.out.printf("Enter the Number : ");
+                    int number = in.nextInt();
+                    if (number <= 0) {
+                        System.out.println("Enter a positive number");
+                    } else {
+                        System.out.printf("Sum of 1-2+3-... up to %d = %d%n", number, sumOddEven(number));
+                    }
                 }
                 case 0 -> System.out.println("Bye!");
                 default -> System.out.println("Invalid choice, try again.");
@@ -208,5 +256,84 @@ public class NumberProblems {
             current = next;
         }
     }
+
+    static boolean perfectNumber(int number) {
+        if (number <= 0) {
+            return false;
+        }
+        int sum = 0;
+        for (int i = 1; i <= number / 2; i++) {
+            if (number % i == 0) {
+                sum = sum + i;
+            }
+        }
+        return sum == number;
+    }
+
+
+  static  boolean isStrong(int number){
+        int orginalnumber = number;
+        long sum = 0;
+      if (number <= 0) return false;
+        while (number>0){
+            int reminder = number%10;
+            sum = sum + factorialNumber(reminder);
+            number = number/10;
+        }
+        return sum==orginalnumber;
+  }
+
+
+  static int isCount(int number){
+        int iscount = 0;
+        if (number<0){
+           number=  Math.abs(number);
+        }
+        if (number==0){
+            return 1;
+        }
+        while (number>0){
+            iscount++;
+            number=number/10;
+        }
+
+        return iscount;
+  }
+
+    static int findGcd(int number1, int number2) {
+        number1 = Math.abs(number1);
+        number2 = Math.abs(number2);
+
+        if (number1 == 0) {
+            return number2;
+        }
+        if (number2 == 0) {
+            return number1;
+        }
+
+        int smaller = Math.min(number1, number2);
+        int highestDivisor = 1;
+        for (int i = 1; i <= smaller; i++) {
+            if (number1 % i == 0 && number2 % i == 0) {
+                highestDivisor = i;
+            }
+        }
+        return highestDivisor;
+    }
+
+    static  int sumOddEven (int number){
+        int sum = 0 ;
+        for (int i = 1 ; i <= number ; i ++){
+            if (i%2!=0){
+                sum = sum + i ;
+            }
+            else {
+                sum = sum -i;
+            }
+        }
+        return sum;
+    }
+
+
 
 }
