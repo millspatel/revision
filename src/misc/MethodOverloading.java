@@ -1,4 +1,6 @@
-public class main {
+package misc;
+
+public class MethodOverloading {
     static void main(String[] args) {
         add(1,2,4);
     }

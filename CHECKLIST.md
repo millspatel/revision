@@ -108,3 +108,105 @@
    12321
   1234321
   ```
+
+# Arrays Practice — 6/15
+
+**Basics**
+- [x] 1. Input & Print — read n numbers into an array and print them (`[3, 8, 1]`)
+- [x] 2. Sum & Average — `[2, 4, 6, 8]` → sum 20, average 5.0
+- [ ] 3. Max & Min — find both in a single loop (`[5, 1, 9, 3]` → max 9, min 1)
+- [ ] 4. Linear Search — return the index of a value, or -1 if not found
+- [x] 5. Count Even / Odd / Negative — `[1, -2, 3, 4]` → even 2, odd 2, negative 1
+
+**Logic building**
+- [x] 6. Reverse an Array in place — swap from both ends, no second array
+- [x] 7. Second Largest — `[10, 5, 20, 20, 8]` → 10 (handle duplicates)
+- [x] 8. Frequency of Each Element — `[1, 2, 2, 3, 1]` → 1:2, 2:2, 3:1
+- [ ] 9. Rotate Left by k — `[1, 2, 3, 4, 5]`, k = 2 → `[3, 4, 5, 1, 2]`
+- [ ] 10. Move Zeros to End — `[0, 1, 0, 3, 12]` → `[1, 3, 12, 0, 0]` (keep order)
+- [ ] 11. Missing Number from 1 to n — `[1, 2, 4, 5]` → 3
+
+**Sorting & searching**
+- [ ] 12. Bubble Sort — sort ascending, write it yourself (no `Arrays.sort`)
+- [ ] 13. Binary Search — on a sorted array, return the index or -1
+
+**2D arrays**
+- [ ] 14. Matrix Addition & Transpose — read two 3x3 matrices, print sum and transpose
+- [ ] 15. Matrix Multiplication — check columns of A == rows of B first
+
+> Rule: one file per problem in `src/arrays/`. Put the logic in its own method that takes the array as a parameter (and returns a result where it makes sense), and call it from `main`.
+
+# 2D Arrays / Matrix Practice — 0/18
+
+Test matrix for all problems:
+```
+1 2 3
+4 5 6
+7 8 9
+```
+
+**Level 1: Basics**
+- [ ] 1. Print a Matrix — row by row using nested `for` loops
+- [ ] 2. Read a Matrix — take rows, cols and the elements as input with `Scanner`
+- [ ] 3. Sum of All Elements — → 45
+- [ ] 4. Largest & Smallest Element — → max 9, min 1
+- [ ] 5. Search an Element — return its `{row, col}`, or `null` if not found (5 → `{1, 1}`)
+
+**Level 2: Rows, columns, diagonals**
+- [ ] 6. Sum of Each Row — → `[6, 15, 24]`
+- [ ] 7. Sum of Each Column — → `[12, 15, 18]`
+- [ ] 8. Primary Diagonal Sum (`a[i][i]`) — → 15
+- [ ] 9. Secondary Diagonal Sum (`a[i][n - 1 - i]`) — → 15
+- [ ] 10. Boundary Sum — sum of the outer ring → 40
+
+**Level 3: Matrix operations**
+- [ ] 11. Add Two Matrices — both must be the same size
+- [ ] 12. Transpose — rows become columns → `[[1, 4, 7], [2, 5, 8], [3, 6, 9]]`
+- [ ] 13. Multiply Two Matrices — columns of A must equal rows of B
+- [ ] 14. Symmetric Check — a square matrix equal to its own transpose → `false`
+- [ ] 15. Deep Copy — copy every row, so changing the copy doesn't change the original
+
+**Level 4: Interview-style**
+- [ ] 16. Spiral Order — → `1 2 3 6 9 8 7 4 5`
+- [ ] 17. Rotate 90° Clockwise (in place) — → `[[7, 4, 1], [8, 5, 2], [9, 6, 3]]`
+- [ ] 18. Pascal's Triangle (jagged array, 5 rows)
+  ```
+  1
+  1 1
+  1 2 1
+  1 3 3 1
+  1 4 6 4 1
+  ```
+
+# OOP Practice — 0/10
+
+Topics covered: classes & objects · constructors · `this` · encapsulation · `static` · method overloading · inheritance · `super` · method overriding · polymorphism · abstract classes · interfaces · `toString` / `equals` · composition · `ArrayList` of objects · enums · custom exceptions · generics · `Comparable` / `Comparator`
+
+**🟢 Beginner**
+- [ ] 1. Student Report — `Student` class with name, roll no and marks of 3 subjects; a constructor; methods for total, average and grade. Create 3 students in `main` and print each one's report.
+  *Topics: class, object, fields, constructor, `this`, instance methods*
+- [ ] 2. Bank Account — private balance with getters only (no setter); `deposit` and `withdraw` that reject negative amounts and withdrawals bigger than the balance.
+  *Topics: encapsulation, `private`, getters, validation*
+- [ ] 3. Rectangle Counter — three constructors (no values = 1x1 square, one side = square, two sides = rectangle); area and perimeter; a `static` counter of how many rectangles were made.
+  *Topics: constructor overloading, `this(...)` chaining, `static` field & method*
+
+**🟡 Medium**
+- [ ] 4. Employee Payroll — `Employee` parent with name and base salary; `Manager` (gets a bonus) and `Developer` (gets overtime pay) extend it and override `calculateSalary()`. Print every employee's salary.
+  *Topics: inheritance, `extends`, `super(...)`, method overriding, `@Override`*
+- [ ] 5. Shape Areas — abstract `Shape` with abstract `area()`; `Circle`, `Rectangle`, `Triangle` extend it. Put mixed shapes in one `Shape[]` array and print each area and the total.
+  *Topics: abstract class, abstract method, polymorphism, upcasting*
+- [ ] 6. Smart Devices — interfaces `Switchable` (on/off) and `Chargeable` (charge level); `Fan` implements one, `Phone` implements both. Loop over a `Switchable[]` and turn everything on.
+  *Topics: interfaces, multiple interfaces, `implements`, interface as a type*
+- [ ] 7. Library System — `Book` (title, author, available) and `Library` that **has** an `ArrayList<Book>`; add, search by title, borrow, return, list available books. Override `toString()` in `Book`.
+  *Topics: composition ("has-a"), `ArrayList` of objects, `toString()`*
+
+**🔴 Hard**
+- [ ] 8. ATM with Custom Exceptions — create `InsufficientFundsException` and `InvalidAmountException`; the account `throws` them and the ATM menu catches them and keeps running. Use `finally` to print a receipt line.
+  *Topics: custom exceptions, `throw` / `throws`, `try` / `catch` / `finally`, checked vs unchecked*
+- [ ] 9. Parking Lot — abstract `Vehicle` with `Car`, `Bike`, `Truck`; an `enum VehicleType`; a `ParkingLot` with a limited number of spots per type; park, remove, show free spots; give each vehicle an auto-generated ticket id.
+  *Topics: everything together — abstract class, inheritance, enums, composition, `static` id counter, exceptions when full*
+- [ ] 10. Generic Inventory — `Product` class implementing `Comparable<Product>` (sort by price) with `equals()` overridden (same id = same product); a generic `Inventory<T>` class to add, remove and list items; also sort by name using a `Comparator`.
+  *Topics: generics, `Comparable`, `Comparator`, `equals()` / `hashCode()`*
+
+> Rule: one class per file (or one package per problem). Make fields `private` unless there's a reason not to. Test every class from a `main` — including the "wrong" cases (negative amount, full parking lot, missing book).
+> Finish all 10 before moving forward.

@@ -1,16 +1,17 @@
 # Java Revision
 
-My Java practice: classic number problems, loops and small programs.
+My Java practice: classic number problems, loops and patterns, arrays and small programs.
 
-## Files
+## Folders
 
-| File | What it does |
+Every program is its own file with its own `main`, grouped by topic (each folder is a Java package).
+
+| Folder | What's inside |
 |---|---|
-| `src/NumberProblems.java` | Menu of classic number problems (prime, palindrome, Armstrong, Fibonacci, ...) |
-| `src/Loops_Patterns.java` | Loop and pattern practice |
-| `src/BillSplitter.java` | Restaurant bill splitter with discount and tips |
-| `src/QuadraticEquation.java` | Solves ax² + bx + c = 0 (real and complex roots) |
-| `src/GuessingGame.java` | Number guessing game (work in progress) |
+| `src/numberproblems/` | Classic number problems: even/odd, factorial, prime, palindrome, Armstrong, Fibonacci, GCD, ... |
+| `src/patterns/` | Loop practice and star / number patterns |
+| `src/arrays/` | Array problems: sum & average, max & min, search, reverse, second largest, frequency, ... |
+| `src/misc/` | Small programs: bill splitter, quadratic equation solver, guessing game (work in progress), method overloading |
 
 ## Progress
 
@@ -18,4 +19,4 @@ See [CHECKLIST.md](CHECKLIST.md).
 
 ## How to run
 
-Open the project in IntelliJ IDEA (JDK 25+) and run any class with a `main` method.
+Open the project in IntelliJ IDEA (JDK 25+), open any file and run its `main` method.
