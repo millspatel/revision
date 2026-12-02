@@ -5,10 +5,12 @@ import java.util.Arrays;
 // Arrays #6 - reverse an array in place (swap from both ends)
 public class ReverseArray {
     public static void main(String[] args) {
-        reverseArray();
+
+         int [] nums = reverseArray();
+        System.out.println(Arrays.toString(nums));
     }
 
-    static void reverseArray() {
+    static int[]  reverseArray() {
         int[] nums = {1, 2, 3, 4, 5};
         int temp;
         for (int i = nums.length - 1, j = 0; i > j; i--, j++) {
@@ -16,6 +18,6 @@ public class ReverseArray {
             nums[j] = nums[i];
             nums[i] = temp;
         }
-        System.out.println(Arrays.toString(nums));
+         return nums;
     }
 }

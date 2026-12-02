@@ -109,7 +109,7 @@
   1234321
   ```
 
-# Arrays Practice — 6/15
+# Arrays Practice — 7/15
 
 **Basics**
 - [x] 1. Input & Print — read n numbers into an array and print them (`[3, 8, 1]`)
@@ -122,7 +122,7 @@
 - [x] 6. Reverse an Array in place — swap from both ends, no second array
 - [x] 7. Second Largest — `[10, 5, 20, 20, 8]` → 10 (handle duplicates)
 - [x] 8. Frequency of Each Element — `[1, 2, 2, 3, 1]` → 1:2, 2:2, 3:1
-- [ ] 9. Rotate Left by k — `[1, 2, 3, 4, 5]`, k = 2 → `[3, 4, 5, 1, 2]`
+- [x] 9. Rotate Left by k — `[1, 2, 3, 4, 5]`, k = 2 → `[3, 4, 5, 1, 2]`
 - [ ] 10. Move Zeros to End — `[0, 1, 0, 3, 12]` → `[1, 3, 12, 0, 0]` (keep order)
 - [ ] 11. Missing Number from 1 to n — `[1, 2, 4, 5]` → 3
 
@@ -210,3 +210,41 @@ Topics covered: classes & objects · constructors · `this` · encapsulation · 
 
 > Rule: one class per file (or one package per problem). Make fields `private` unless there's a reason not to. Test every class from a `main` — including the "wrong" cases (negative amount, full parking lot, missing book).
 > Finish all 10 before moving forward.
+
+---
+
+# 📅 Daily Plan — 3 problems a day
+
+**43 problems left → 15 days → finish by Tue 15 Dec 2026**
+(Arrays #14 = Matrix #11 + #12, Arrays #15 = Matrix #13, so they get ticked together)
+
+Solve 3 problems a day, and spend the rest of your study time on Java learning. The 📖 lines say what to learn so it's ready before you need it.
+
+### Week 1 — Arrays & number problems
+📖 Learn alongside: 2D arrays, `String` methods, `switch`, method overloading
+
+- [ ] **Tue 1 Dec** — Arrays #3 Max & Min (re-tick) · Arrays #4 Linear Search (return index / -1) · Arrays #9 Rotate Left
+- [ ] **Wed 2 Dec** — Arrays #10 Move Zeros · Arrays #11 Missing Number · Loops #10 Number Pattern
+- [ ] **Thu 3 Dec** — Today's #14 LCM · #15 Find All Factors · #16 Prime Numbers in Range
+- [ ] **Fri 4 Dec** — Today's #17 Armstrong in Range · #18 Calculator · #19 Student Grade Calculator
+- [ ] **Sat 5 Dec** — Today's #20 Number Property Checker · Arrays #12 Bubble Sort · Arrays #13 Binary Search
+
+### Week 2 — 2D arrays / matrices
+📖 Learn alongside: classes & objects, constructors, `this`, `static`, access modifiers
+
+- [ ] **Sun 6 Dec** — Matrix #1 Print · #2 Read · #3 Sum of All
+- [ ] **Mon 7 Dec** — Matrix #4 Max & Min · #5 Search · #6 Row Sums
+- [ ] **Tue 8 Dec** — Matrix #7 Column Sums · #8 Primary Diagonal · #9 Secondary Diagonal
+- [ ] **Wed 9 Dec** — Matrix #10 Boundary Sum · #11 Add · #12 Transpose (these two tick Arrays #14)
+- [ ] **Thu 10 Dec** — Matrix #13 Multiply (ticks Arrays #15) · #14 Symmetric · #15 Deep Copy
+- [ ] **Fri 11 Dec** — Matrix #16 Spiral · #17 Rotate 90° · #18 Pascal's Triangle
+
+### Week 3 — OOP
+📖 Learn alongside: inheritance, `super`, overriding, abstract classes, interfaces, `ArrayList`, exceptions, enums, generics
+
+- [ ] **Sat 12 Dec** — OOP #1 Student Report · #2 Bank Account · #3 Rectangle Counter
+- [ ] **Sun 13 Dec** — OOP #4 Employee Payroll · #5 Shape Areas · #6 Smart Devices
+- [ ] **Mon 14 Dec** — OOP #7 Library System · #8 ATM with Custom Exceptions *(2 — #8 is hard)*
+- [ ] **Tue 15 Dec** — OOP #9 Parking Lot · #10 Generic Inventory *(2 — both hard)*
+
+> Missed a day? Don't double up — just shift the plan by one day. Keeping the 3-a-day habit matters more than the date.
