@@ -109,7 +109,7 @@
   1234321
   ```
 
-# Arrays Practice — 7/15
+# Arrays Practice — 8/15
 
 **Basics**
 - [x] 1. Input & Print — read n numbers into an array and print them (`[3, 8, 1]`)
@@ -123,7 +123,7 @@
 - [x] 7. Second Largest — `[10, 5, 20, 20, 8]` → 10 (handle duplicates)
 - [x] 8. Frequency of Each Element — `[1, 2, 2, 3, 1]` → 1:2, 2:2, 3:1
 - [x] 9. Rotate Left by k — `[1, 2, 3, 4, 5]`, k = 2 → `[3, 4, 5, 1, 2]`
-- [ ] 10. Move Zeros to End — `[0, 1, 0, 3, 12]` → `[1, 3, 12, 0, 0]` (keep order)
+- [x] 10. Move Zeros to End — `[0, 1, 0, 3, 12]` → `[1, 3, 12, 0, 0]` (keep order)
 - [ ] 11. Missing Number from 1 to n — `[1, 2, 4, 5]` → 3
 
 **Sorting & searching**
