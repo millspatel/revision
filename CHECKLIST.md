@@ -109,7 +109,7 @@
   1234321
   ```
 
-# Arrays Practice — 9/15
+# Arrays Practice — 10/15
 
 **Basics**
 - [x] 1. Input & Print — read n numbers into an array and print them (`[3, 8, 1]`)
@@ -127,7 +127,7 @@
 - [x] 11. Missing Number from 1 to n — `[1, 2, 4, 5]` → 3
 
 **Sorting & searching**
-- [ ] 12. Bubble Sort — sort ascending, write it yourself (no `Arrays.sort`)
+- [x] 12. Bubble Sort — sort ascending, write it yourself (no `Arrays.sort`)
 - [ ] 13. Binary Search — on a sorted array, return the index or -1
 
 **2D arrays**
