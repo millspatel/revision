@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #11 - Numerical Pyramid Pattern
+/*
+ * Loops #11 - Numerical Pyramid Pattern
+ * Prints a centred pyramid where row i counts from 1 to 2i - 1.
+ *
+ * Input : 4
+ * Output:
+ *         1
+ *       1 2 3
+ *     1 2 3 4 5
+ *   1 2 3 4 5 6 7
+ */
 public class NumericalPyramid {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

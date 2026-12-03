@@ -2,7 +2,13 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #2 - Largest of Three
+/*
+ * Today's Challenge #2 - Largest of Three
+ * Finds the largest of three numbers using nested if-else.
+ *
+ * Input : a = 3, b = 9, c = 5
+ * Output: 9 is the largest number
+ */
 public class LargestOfThree {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

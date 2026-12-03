@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #9 - Numerical Rectangular Pattern
+/*
+ * Loops #9 - Numerical Rectangle Pattern
+ * Prints an n x n square where every row is 1 2 ... n.
+ *
+ * Input : 4
+ * Output:
+ *   1 2 3 4
+ *   1 2 3 4
+ *   1 2 3 4
+ *   1 2 3 4
+ */
 public class NumericalRectangle {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

@@ -2,7 +2,13 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #12 - Count Digits
+/*
+ * Today's Challenge #12 - Count Digits
+ * Counts how many digits a number has (0 has 1 digit, negatives work too).
+ *
+ * Input : 12345
+ * Output: the count digit of a 12345 is 5
+ */
 public class CountDigits {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

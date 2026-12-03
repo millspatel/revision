@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #14 - Palindrome Number Pyramid
+/*
+ * Loops #14 - Palindrome Number Pyramid
+ * Prints a centred pyramid where each row counts up to i and back down.
+ *
+ * Input : 4
+ * Output:
+ *      1
+ *     121
+ *    12321
+ *   1234321
+ */
 public class PalindromePyramid {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

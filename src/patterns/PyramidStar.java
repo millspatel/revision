@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #6 - Pyramid Pattern
+/*
+ * Loops #6 - Pyramid Star Pattern
+ * Prints a centred pyramid of stars with 2i - 1 stars in row i.
+ *
+ * Input : 4
+ * Output:
+ *         *
+ *       * * *
+ *     * * * * *
+ *   * * * * * * *
+ */
 public class PyramidStar {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

@@ -3,7 +3,14 @@ package arrays;
 import java.util.Arrays;
 import java.util.Scanner;
 
-// Arrays #3 - find max and min in a single loop
+/*
+ * Arrays #3 - Max & Min
+ * Reads an array from the keyboard and finds the largest and smallest
+ * number in a single loop.
+ *
+ * Input : size 4, numbers 5 1 9 3
+ * Output: Maximum = 9, Minimum = 1
+ */
 public class MaxAndMin {
     public static void main(String[] args) {
         maxAndMin();

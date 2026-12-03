@@ -2,7 +2,13 @@ package arrays;
 
 import java.util.Arrays;
 
-// Arrays #6 - reverse an array in place (swap from both ends)
+/*
+ * Arrays #6 - Reverse an Array in Place
+ * Reverses the array by swapping elements from both ends, with no second array.
+ *
+ * Input : [1, 2, 3, 4, 5]   (set in the code)
+ * Output: [5, 4, 3, 2, 1]
+ */
 public class ReverseArray {
     public static void main(String[] args) {
 

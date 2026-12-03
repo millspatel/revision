@@ -2,7 +2,16 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #7 - Rectangular Star Pattern
+/*
+ * Loops #7 - Rectangle Star Pattern
+ * Prints a solid rectangle of stars.
+ *
+ * Input : rows = 3, columns = 4
+ * Output:
+ *   * * * *
+ *   * * * *
+ *   * * * *
+ */
 public class RectangleStar {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

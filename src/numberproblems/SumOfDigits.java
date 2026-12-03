@@ -2,7 +2,13 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #4 - Sum of Digits
+/*
+ * Today's Challenge #4 - Sum of Digits
+ * Adds up all the digits of a number.
+ *
+ * Input : 1234
+ * Output: the sum of digit of 1234 is 10
+ */
 public class SumOfDigits {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

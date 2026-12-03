@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #12 - Rotating Number Square
+/*
+ * Loops #12 - Rotating Number Square
+ * Prints an n x n square where each row starts one number later and wraps around.
+ *
+ * Input : 4
+ * Output:
+ *   1 2 3 4
+ *   2 3 4 1
+ *   3 4 1 2
+ *   4 1 2 3
+ */
 public class RotatingNumberSquare {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

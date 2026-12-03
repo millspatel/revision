@@ -2,6 +2,16 @@ package misc;
 
 import java.util.Scanner;
 import java.util.Random;
+/*
+ * Number Guessing Game (work in progress)
+ * Picks a random number from 1 to 100 and tells you how close your guess is:
+ * "very hot" (within 5), "warm" (within 15) or "cold".
+ *
+ * Input : a guess between 1 and 100
+ * Output: a hint, e.g. very hot / warm / cold
+ * Note: right now it reads only one guess and prints the hint 7 times;
+ * asking for a new guess each try is still to be added.
+ */
 public class GuessingGame {
     static void main(String[] args) {
         Scanner in = new Scanner(System.in);

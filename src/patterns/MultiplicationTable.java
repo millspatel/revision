@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #1 - Multiplication Table of n from 1 to 10
+/*
+ * Loops #1 - Multiplication Table
+ * Prints the multiplication table of n from 1 to 10.
+ *
+ * Input : 4
+ * Output:
+ *   4 x 1 = 4
+ *   4 x 2 = 8
+ *   ...
+ *   4 x 10 = 40
+ */
 public class MultiplicationTable {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

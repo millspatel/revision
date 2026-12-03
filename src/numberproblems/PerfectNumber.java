@@ -2,7 +2,14 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #10 - Perfect Number
+/*
+ * Today's Challenge #10 - Perfect Number
+ * Checks if a number equals the sum of its divisors, not counting itself
+ * (28 = 1 + 2 + 4 + 7 + 14).
+ *
+ * Input : 28
+ * Output: 28 is a perfect number
+ */
 public class PerfectNumber {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

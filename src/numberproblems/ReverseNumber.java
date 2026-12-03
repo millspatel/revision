@@ -2,7 +2,13 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #5 - Reverse Number
+/*
+ * Today's Challenge #5 - Reverse Number
+ * Reverses the digits of a number using % 10 and / 10.
+ *
+ * Input : 1234
+ * Output: the reverse of 1234 is 4321
+ */
 public class ReverseNumber {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

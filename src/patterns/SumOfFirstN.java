@@ -2,7 +2,13 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #2 - Sum of First N Numbers
+/*
+ * Loops #2 - Sum of First N Numbers
+ * Adds 1 + 2 + ... + n using a loop.
+ *
+ * Input : 4
+ * Output: the sum of first 4 is 10
+ */
 public class SumOfFirstN {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

@@ -2,7 +2,14 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #7 - Prime Number
+/*
+ * Today's Challenge #7 - Prime Number
+ * Checks if a number has exactly two divisors (1 and itself),
+ * testing divisors only up to its square root.
+ *
+ * Input : 7
+ * Output: 7 is a prime number
+ */
 public class PrimeNumber {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

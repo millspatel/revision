@@ -2,7 +2,14 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #13 - GCD / HCF
+/*
+ * Today's Challenge #13 - GCD / HCF
+ * Finds the greatest common divisor of two numbers: the largest number
+ * that divides both of them.
+ *
+ * Input : 12 and 18
+ * Output: GCD of 12 and 18 is 6
+ */
 public class GcdHcf {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

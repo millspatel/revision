@@ -2,7 +2,13 @@ package arrays;
 
 import java.util.Arrays;
 
-// Arrays #5 - count even, odd and negative numbers
+/*
+ * Arrays #5 - Count Even, Odd and Negative
+ * Counts how many even, odd and negative numbers are in an array.
+ *
+ * Input : [1, 2, 5, 3, 21, 3, -2, -6, -8]   (set in the code)
+ * Output: even = 4, odd = 5, negative = 3
+ */
 public class CountEvenOddNegative {
     public static void main(String[] args) {
         oddEvenNeg();

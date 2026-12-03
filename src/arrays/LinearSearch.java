@@ -3,7 +3,14 @@ package arrays;
 import java.util.Arrays;
 import java.util.Scanner;
 
-// Arrays #4 - linear search (to finish: return the index, or -1 if not found)
+/*
+ * Arrays #4 - Linear Search
+ * Checks each element one by one to find a number in the array
+ * [1, 5, 56, 34, 12, 34, 57, 78, 90, 22, 5, 7] and prints its index.
+ *
+ * Input : 34    ->  Output: The Number is at index 3
+ * Input : 100   ->  Output: The number is not found
+ */
 public class LinearSearch {
     public static void main(String[] args) {
         linearSearch();

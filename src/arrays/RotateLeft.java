@@ -2,8 +2,13 @@ package arrays;
 
 import java.util.Arrays;
 
-// Arrays #9 - Rotate Left by k
-// [1, 2, 3, 4, 5], k = 2  ->  [3, 4, 5, 1, 2]
+/*
+ * Arrays #9 - Rotate Left by k
+ * Rotates the array k places to the left, in place, using three reverses.
+ *
+ * Input : [1, 2, 3, 4, 5], k = 2   (set in the code)
+ * Output: [3, 4, 5, 1, 2]
+ */
 public class RotateLeft {
     public static void main(String[] args) {
         int[] nums = {1, 2, 3, 4, 5};

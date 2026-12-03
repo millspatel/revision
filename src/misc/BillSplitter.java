@@ -2,6 +2,16 @@ package misc;
 
 import java.util.Scanner;
 
+/*
+ * Restaurant Bill Splitter
+ * Reads the bill, the number of people and a service rating (1-5).
+ * Bills over 5000 get a 5% discount. The tip depends on the rating:
+ * 1 = 0%, 2 = 5%, 3 = 10%, 4 = 15%, 5 = 20% (of the discounted bill).
+ * The total is then split equally between everyone.
+ *
+ * Input : bill 6000, people 4, rating 4
+ * Output: Discount : 300.00 | Tips : 855.00 | total : 6555.00 | each of 4 people pays 1638.75
+ */
 public class BillSplitter {
     static void main(String[] args) {
       // restuarant bill splitter

@@ -2,7 +2,14 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #8 - Armstrong Number
+/*
+ * Today's Challenge #8 - Armstrong Number
+ * Checks if a number equals the sum of its digits, each raised to the power
+ * of the number of digits (153 = 1^3 + 5^3 + 3^3).
+ *
+ * Input : 153
+ * Output: 153 is an armstrong number
+ */
 public class ArmstrongNumber {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

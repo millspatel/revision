@@ -2,7 +2,13 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #21 - Odd Even Sum: 1 - 2 + 3 - 4 + ... +/- n
+/*
+ * Today's Challenge #21 - Odd Even Sum
+ * Adds the odd numbers and subtracts the even numbers: 1 - 2 + 3 - 4 + ... n.
+ *
+ * Input : 5
+ * Output: Sum of 1-2+3-... up to 5 = 3
+ */
 public class OddEvenSum {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

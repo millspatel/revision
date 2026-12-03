@@ -2,6 +2,15 @@ package misc;
 
 import java.util.Scanner;
 
+/*
+ * Quadratic Equation Solver
+ * Reads a, b and c for ax^2 + bx + c = 0 and uses the discriminant
+ * D = b^2 - 4ac to print two real roots, one repeated root or two complex roots.
+ * If a = 0 it solves the linear equation bx + c = 0 instead.
+ *
+ * Input : a = 1, b = -3, c = 2   ->  Output: x1 = 2.00, x2 = 1.00
+ * Input : a = 1, b = 2,  c = 5   ->  Output: x1 = -1.00 + 2.00i, x2 = -1.00 - 2.00i
+ */
 public class QuadraticEquation {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

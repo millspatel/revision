@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #3 - Right Triangle Star Pattern
+/*
+ * Loops #3 - Right Triangle Star Pattern
+ * Prints a right triangle of stars, one more star in each row.
+ *
+ * Input : 4
+ * Output:
+ *   *
+ *   * *
+ *   * * *
+ *   * * * *
+ */
 public class RightTriangleStar {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

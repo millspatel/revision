@@ -2,7 +2,14 @@ package numberproblems;
 
 import java.util.Scanner;
 
-// Today's Challenge #11 - Strong Number (uses Factorial.factorialNumber)
+/*
+ * Today's Challenge #11 - Strong Number
+ * Checks if a number equals the sum of the factorials of its digits
+ * (145 = 1! + 4! + 5!). Uses Factorial.factorialNumber.
+ *
+ * Input : 145
+ * Output: 145 is a Strong number
+ */
 public class StrongNumber {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

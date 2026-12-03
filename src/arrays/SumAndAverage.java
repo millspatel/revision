@@ -3,7 +3,13 @@ package arrays;
 import java.util.Arrays;
 import java.util.Scanner;
 
-// Arrays #2 - sum and average of an array
+/*
+ * Arrays #2 - Sum & Average
+ * Reads an array from the keyboard and prints the sum and the average.
+ *
+ * Input : size 4, numbers 2 4 6 8
+ * Output: Sum = 20, average = 5.00
+ */
 public class SumAndAverage {
     public static void main(String[] args) {
         sumAndAverage();

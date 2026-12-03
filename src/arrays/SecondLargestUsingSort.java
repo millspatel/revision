@@ -1,7 +1,14 @@
 package arrays;
 
-// Arrays #7 (first try) - sort ascending, then take the second-to-last element.
-// Note: gives the wrong answer when the largest number appears twice, e.g. [10, 5, 20, 20, 8].
+/*
+ * Arrays #7 (first try) - Second Largest Using Sort
+ * Sorts the array in ascending order, then takes the second-to-last element.
+ * Note: gives the wrong answer when the largest number appears twice,
+ * e.g. [10, 5, 20, 20, 8] gives 20 instead of 10. See SecondLargest for the fix.
+ *
+ * Input : [8, 7, 4, 2, 3]   (set in the code)
+ * Output: the second largest number is 7
+ */
 public class SecondLargestUsingSort {
     public static void main(String[] args) {
         secondLargestNumber(sortingNumber());

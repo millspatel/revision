@@ -1,6 +1,13 @@
 package arrays;
 
-// Arrays #7 - second largest in a single loop (handles duplicates)
+/*
+ * Arrays #7 - Second Largest
+ * Finds the largest and second largest number in a single loop.
+ * Handles duplicates: if every number is the same, there is no second largest.
+ *
+ * Input : [25, 10, 38, 10, 35, 48, 20, 50]   (set in the code)
+ * Output: largest = 50, second largest = 48
+ */
 public class SecondLargest {
     public static void main(String[] args) {
         secondLargestNumber();

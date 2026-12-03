@@ -2,7 +2,16 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #8 - Hollow Rectangular Pattern
+/*
+ * Loops #8 - Hollow Rectangle Pattern
+ * Prints a rectangle of stars that is empty inside.
+ *
+ * Input : rows = 3, columns = 4
+ * Output:
+ *   * * * *
+ *   *     *
+ *   * * * *
+ */
 public class HollowRectangle {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

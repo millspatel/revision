@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #13 - 1-2 Checkerboard Square
+/*
+ * Loops #13 - 1-2 Checkerboard Square
+ * Prints an n x n square where 1 and 2 alternate like a checkerboard.
+ *
+ * Input : 4
+ * Output:
+ *   1 2 1 2
+ *   2 1 2 1
+ *   1 2 1 2
+ *   2 1 2 1
+ */
 public class CheckerboardSquare {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

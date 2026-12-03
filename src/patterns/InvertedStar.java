@@ -2,7 +2,17 @@ package patterns;
 
 import java.util.Scanner;
 
-// Loops #5 - Inverted Star Pattern
+/*
+ * Loops #5 - Inverted Star Pattern
+ * Prints a right triangle of stars upside down.
+ *
+ * Input : 4
+ * Output:
+ *   * * * *
+ *   * * *
+ *   * *
+ *   *
+ */
 public class InvertedStar {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);

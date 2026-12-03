@@ -2,7 +2,13 @@ package arrays;
 
 import java.util.Scanner;
 
-// Arrays #1 - read n numbers into an array and print them
+/*
+ * Arrays #1 - Input & Print
+ * Reads the size of an array and its numbers from the keyboard, then prints them.
+ *
+ * Input : size 3, numbers 3 8 1
+ * Output: 3 8 1
+ */
 public class InputAndPrint {
     public static void main(String[] args) {
         printNumber();
