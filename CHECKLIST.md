@@ -109,7 +109,7 @@
   1234321
   ```
 
-# Arrays Practice — 10/15
+# Arrays Practice — 11/15
 
 **Basics**
 - [x] 1. Input & Print — read n numbers into an array and print them (`[3, 8, 1]`)
@@ -128,7 +128,7 @@
 
 **Sorting & searching**
 - [x] 12. Bubble Sort — sort ascending, write it yourself (no `Arrays.sort`)
-- [ ] 13. Binary Search — on a sorted array, return the index or -1
+- [x] 13. Binary Search — on a sorted array, return the index or -1
 
 **2D arrays**
 - [ ] 14. Matrix Addition & Transpose — read two 3x3 matrices, print sum and transpose
