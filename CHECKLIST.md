@@ -134,7 +134,7 @@
 - [x] 14. Matrix Addition & Transpose — read two 3x3 matrices, print sum and transpose
 - [ ] 15. Matrix Multiplication — check columns of A == rows of B first
 
-> Rule: one file per problem in `src/arrays/`. Put the logic in its own method that takes the array as a parameter (and returns a result where it makes sense), and call it from `main`.
+> Rule: one file per problem in `src/arrays/array1d/` (matrix problems in `src/arrays/array2d/`). Put the logic in its own method that takes the array as a parameter (and returns a result where it makes sense), and call it from `main`.
 
 # 2D Arrays / Matrix Practice — 0/18
 

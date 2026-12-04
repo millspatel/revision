@@ -1,4 +1,4 @@
-package arrays;
+package arrays.array1d;
 
 /*
  * Arrays #8 - Frequency of Each Element

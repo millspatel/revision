@@ -10,7 +10,7 @@ Every program is its own file with its own `main`, grouped by topic (each folder
 |---|---|
 | `src/numberproblems/` | Classic number problems: even/odd, factorial, prime, palindrome, Armstrong, Fibonacci, GCD, ... |
 | `src/patterns/` | Loop practice and star / number patterns |
-| `src/arrays/` | Array problems: sum & average, max & min, search, reverse, second largest, frequency, ... |
+| `src/arrays/array1d/` | 1D array problems: sum & average, max & min, search, reverse, second largest, frequency, ... |
 | `src/arrays/array2d/` | 2D array / matrix problems: matrix addition & transpose, ... |
 | `src/misc/` | Small programs: bill splitter, quadratic equation solver, guessing game (work in progress), method overloading |
 

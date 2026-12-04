@@ -1,4 +1,4 @@
-package arrays;
+package arrays.array1d;
 
 /*
  * Arrays #7 (first try) - Second Largest Using Sort
