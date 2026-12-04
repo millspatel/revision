@@ -1,4 +1,4 @@
-package arrays;
+package arrays.array2d;
 
 import java.util.Arrays;
 import java.util.Scanner;
