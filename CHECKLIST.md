@@ -109,7 +109,7 @@
   1234321
   ```
 
-# Arrays Practice — 11/15
+# Arrays Practice — 12/15
 
 **Basics**
 - [x] 1. Input & Print — read n numbers into an array and print them (`[3, 8, 1]`)
@@ -131,7 +131,7 @@
 - [x] 13. Binary Search — on a sorted array, return the index or -1
 
 **2D arrays**
-- [ ] 14. Matrix Addition & Transpose — read two 3x3 matrices, print sum and transpose
+- [x] 14. Matrix Addition & Transpose — read two 3x3 matrices, print sum and transpose
 - [ ] 15. Matrix Multiplication — check columns of A == rows of B first
 
 > Rule: one file per problem in `src/arrays/`. Put the logic in its own method that takes the array as a parameter (and returns a result where it makes sense), and call it from `main`.
