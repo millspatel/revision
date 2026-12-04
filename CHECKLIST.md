@@ -109,13 +109,13 @@
   1234321
   ```
 
-# Arrays Practice — 13/15
+# Arrays Practice — 15/15
 
 **Basics**
 - [x] 1. Input & Print — read n numbers into an array and print them (`[3, 8, 1]`)
 - [x] 2. Sum & Average — `[2, 4, 6, 8]` → sum 20, average 5.0
-- [ ] 3. Max & Min — find both in a single loop (`[5, 1, 9, 3]` → max 9, min 1)
-- [ ] 4. Linear Search — return the index of a value, or -1 if not found
+- [x] 3. Max & Min — find both in a single loop (`[5, 1, 9, 3]` → max 9, min 1)
+- [x] 4. Linear Search — return the index of a value, or -1 if not found
 - [x] 5. Count Even / Odd / Negative — `[1, -2, 3, 4]` → even 2, odd 2, negative 1
 
 **Logic building**

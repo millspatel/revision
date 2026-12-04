@@ -13,15 +13,12 @@ import java.util.Scanner;
  */
 public class MaxAndMin {
     public static void main(String[] args) {
-        maxAndMin();
-    }
-
-    static void maxAndMin() {
         Scanner in = new Scanner(System.in);
         System.out.print("Enter the Size of the Array : ");
         int size = in.nextInt();
         if (size <= 0) {
             System.out.println("Size must be greater than 0");
+            in.close();
             return;
         }
 
@@ -32,6 +29,15 @@ public class MaxAndMin {
             nums[i] = in.nextInt();
         }
 
+        int[] result = maxAndMin(nums);
+
+        System.out.printf("The Maximum number out of the %s is %d%n", Arrays.toString(nums), result[0]);
+        System.out.printf("The Minimum number out of the %s is %d%n", Arrays.toString(nums), result[1]);
+        in.close();
+    }
+
+    // finds both in one loop and returns them as {max, min}
+    static int[] maxAndMin(int[] nums) {
         int max = nums[0];
         int min = nums[0];
 
@@ -43,8 +49,6 @@ public class MaxAndMin {
                 min = nums[i];
             }
         }
-
-        System.out.printf("The Maximum number out of the %s is %d%n", Arrays.toString(nums), max);
-        System.out.printf("The Minimum number out of the %s is %d%n", Arrays.toString(nums), min);
+        return new int[]{max, min};
     }
 }
