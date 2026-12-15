@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aangan courtyard house</title>
-<meta name="claude:search" content="An interactive 3D model of a modern Indian courtyard house built around an open-to-sky aangan with a neem tree on a raised platform. Orbit, zoom, switch views, lift the roofs to see the floor plan, and move the sun through summer and winter to see how the overhangs, jaali screen and courtyard shade the home. Includes climate design notes and a room area schedule, like an architect's concept presentation.">
+<meta name="claude:search" content="An interactive 3D model of a modern Indian courtyard house built around an open-to-sky aangan with a neem tree on a raised platform. Orbit, zoom, switch views, lift the roofs to see the floor plan, and move the sun through summer and winter to see how the overhangs, jaali screen and courtyard shade the home. A Japanese-style koi pond with a waterfall and stone lantern sits in the front garden. Includes climate design notes and a room area schedule, like an architect's concept presentation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;700&display=swap" rel="stylesheet">
@@ -75,6 +75,7 @@ small{color:var(--mute);font-size:13.5px}
     <button data-v="court" aria-pressed="false">Into the courtyard</button>
     <button data-v="front" aria-pressed="false">Entrance</button>
     <button data-v="west" aria-pressed="false">West jaali</button>
+    <button data-v="pond" aria-pressed="false">Koi pond</button>
     <button data-v="plan" aria-pressed="false">Floor plan</button>
   </div>
   <div class="grp"><span>Show</span>
@@ -133,6 +134,7 @@ const FEAT=[
  ['Cross-ventilation in every room','Each room has an outer window and a door or window onto the verandah, so breezes pass straight through towards the courtyard.','Courtyard planning'],
  ['Raised plinth','The house sits 45 cm above ground with a built-in sit-out bench, to keep monsoon water and damp out of the floors.','Thinnai, ota'],
  ['Light, heavy, breathable materials','Lime-plastered walls reflect heat, 230 mm brick walls hold the night cool into the day, and Kota stone floors stay cool underfoot.','Lime, brick, Kota stone'],
+ ['Koi pond in the north-east garden','A Japanese-style pond with rocks, a small waterfall, a stone lantern, lilies and a teak viewing deck. In the north-east it gets gentle morning sun, and the house shades it from the harsh afternoon sun. That matters because koi suffer once the water passes about 30°C. It is in view from the sit-out and the living room, away from the courtyard tree, and the north-east is also where Vastu places water.','Japanese garden, Vastu'],
  ['Roof terraces and solar','Flat roofs become terraces for winter evenings and sleeping out; a pergola shades the north terrace. Panels on the upper roof face south at about 20°.','Modern addition'],
 ];
 const RISK=[
@@ -141,6 +143,7 @@ const RISK=[
  ['Security and insects','An open courtyard is a way in for monkeys, birds and burglars. Allow for a retractable grille or mesh over it, and mosquito mesh on the verandah doors.'],
  ['Your climate may differ','This is tuned for composite climates (Delhi, Lucknow, Nagpur). In hot-dry Rajasthan, use smaller openings and thicker walls. In warm-humid Kerala or Mumbai, use more openings and steeper roofs. In the hills, the courtyard should collect sun rather than shade.'],
  ['Get it checked by professionals','This is a concept model. The sizes are plausible, but a licensed architect and structural engineer need to fit it to your plot, the local by-laws (setbacks, coverage, FAR) and your soil before it can be built.'],
+ ['A koi pond is a running cost','Koi need water at least 1 m deep, a pump and filter running all the time (about 100–200 W), a weekly partial water change and shade over 40–60% of the surface in May and June. Fit a grille just under the surface if small children visit. Japanese maple will not survive the plains, so the red tree here stands in for a cordyline or red bougainvillea.'],
  ['Leaf litter and upkeep','A tree over tiled roofs drops leaves into the valleys and gutters. Budget for cleaning before every monsoon.'],
 ];
 $('#feat').innerHTML=FEAT.map(f=>`<div class="f"><h3>${esc(f[0])}</h3><p>${esc(f[1])} <b>${esc(f[2])}</b></p></div>`).join('');
@@ -166,7 +169,7 @@ const ROOMS=[
  ['Master bedroom',-9,2.5,-4.5,8,1,'wood'],
 ];
 const area=r=>(r[3]-r[1])*(r[4]-r[2]);
-const OPEN=[['Courtyard (aangan)',36],['Verandah around courtyard',45],['Front sit-out',15.6],['Roof terraces',112]];
+const OPEN=[['Courtyard (aangan)',36],['Verandah around courtyard',45],['Front sit-out',15.6],['Koi pond',14.5],['Roof terraces',112]];
 const gfRooms=ROOMS.filter(r=>!r[5]), ffRooms=ROOMS.filter(r=>r[5]);
 const max=Math.max(...ROOMS.map(area),...OPEN.map(o=>o[1]));
 const row=(n,a,o)=>`<div class="r${o?' o':''}"><span>${esc(n)}</span><i style="width:${(a/max*100).toFixed(1)}%"></i><em>${a.toFixed(1)} m²</em></div>`;
@@ -280,9 +283,51 @@ function palm(x,z,h,lean,rot){const par=G.site;
     const m=mesh(g,M.palm,par);m.position.copy(top);m.rotation.y=a;}
   const nut=mesh(new THREE.SphereGeometry(.35,8,6),M.bark,par);nut.position.copy(top).add(new THREE.Vector3(0,-.25,0));}
 treeRound(-11.3,-10.3,1);treeRound(14.2,10.2,.95);
-palm(15.4,-9.6,8.5,1.2,.8);palm(-11.8,10.2,7.8,1.4,-2.2);palm(11.2,-11.2,7.2,.9,2.4);
+palm(15.4,-9.6,8.5,1.2,.8);palm(-11.8,10.2,7.8,1.4,-2.2);palm(10.6,-11.4,7.2,.9,2.4);
 // shrubs along the compound wall
 for(let i=0;i<14;i++){const x=-12+i*2.1;[-12.2,12.2].forEach(z=>{if(Math.abs(x-14.2)<2&&z>0)return;const m=mesh(new THREE.IcosahedronGeometry(.55+(i%3)*.12,0),M.bush,G.site);m.position.set(x,.45,z);});}
+
+/* ---------- Japanese koi pond (north-east garden) ---------- */
+const ANIM=[];
+Object.assign(M,{gravel:std('#b9b2a2'),pondbed:std('#1d3a37'),pondwater:std('#2e6e72',{transparent:true,opacity:.6,roughness:.05,metalness:.1}),
+ rock:std('#8f8b83',{flatShading:true}),koiO:std('#e8641e',{roughness:.5}),koiW:std('#f4f0e8',{roughness:.5}),
+ falls:std('#e2f2f6',{transparent:true,opacity:.78,side:THREE.DoubleSide}),lamp:std('#ffe2a8',{emissive:'#ffb347',emissiveIntensity:.5}),
+ lily:std('#4f8a3a',{side:THREE.DoubleSide}),lotus:std('#f1a7c0'),bamboo:std('#7c9a3c'),maple:std('#a8322b',{flatShading:true})});
+{const g=G.site,cx=14,cz=-6.2,N=48,pts=[];
+ const rad=t=>1+.16*Math.sin(2*t+.6)+.08*Math.cos(3*t);
+ for(let i=0;i<N;i++){const t=i/N*Math.PI*2,r=rad(t);pts.push([cx+2.5*r*Math.cos(t),cz+1.8*r*Math.sin(t)]);}
+ const flat=(k,y,mat)=>{const sh=new THREE.Shape();pts.forEach(([x,z],i)=>{const X=cx+(x-cx)*k,Z=-(cz+(z-cz)*k);i?sh.lineTo(X,Z):sh.moveTo(X,Z);});
+   const geo=new THREE.ShapeGeometry(sh,2);geo.rotateX(-Math.PI/2);const m=mesh(geo,mat,g,false);m.position.y=y;return m;};
+ flat(1.35,.012,M.gravel);flat(1,.02,M.pondbed);flat(1,.07,M.pondwater).renderOrder=2;
+ pts.forEach(([x,z],i)=>{if(i%2||(i>44||i<3)||(x<cx-1.6&&z>-7.3&&z<-5))return;const r=.2+((i*37)%7)/28;const m=mesh(new THREE.DodecahedronGeometry(r,0),M.rock,g);
+   m.position.set(cx+(x-cx)*1.08,r*.4,cz+(z-cz)*1.08);m.rotation.set(i,i*2,i*.5);m.scale.y=.6;});
+ // waterfall rock stack on the east bank, against the compound wall
+ [[17.25,.3,-6.2,.6],[17.3,.8,-6.65,.45],[17.25,.75,-5.75,.42],[17.35,1.2,-6.25,.38],[16.9,.2,-6.95,.35],[16.9,.2,-5.45,.35]].forEach(([x,y,z,r],i)=>{
+   const m=mesh(new THREE.DodecahedronGeometry(r,0),M.rock,g);m.position.set(x,y,z);m.rotation.set(i,i*.7,0);});
+ {const f=mesh(new THREE.PlaneGeometry(.5,.9),M.falls,g,false);f.rotation.y=Math.PI/2;f.position.set(16.88,.52,-6.2);
+  const foam=mesh(new THREE.SphereGeometry(.32,12,6),M.falls,g,false);foam.scale.y=.12;foam.position.set(16.75,.08,-6.2);}
+ // stone lantern (toro)
+ {const x=11.05,z=-8.15;cyl(.28,.32,.14,x,0,z,M.rock,g,6);cyl(.08,.1,.75,x,.14,z,M.rock,g,8);bx(x-.24,.89,z-.24,x+.24,.95,z+.24,M.rock,g);
+  bx(x-.17,.95,z-.17,x+.17,1.27,z+.17,M.lamp,g);const rf=mesh(new THREE.ConeGeometry(.42,.28,6),M.rock,g);rf.position.set(x,1.41,z);
+  const fi=mesh(new THREE.SphereGeometry(.07,8,6),M.rock,g);fi.position.set(x,1.6,z);}
+ // teak viewing deck on the west bank + stepping stones from the sit-out
+ bx(10.6,.2,-6.95,11.95,.28,-5.35,M.teak,g);[[10.7,-6.85],[11.85,-6.85],[10.7,-5.45],[11.85,-5.45]].forEach(([x,z])=>bx(x-.05,0,z-.05,x+.05,.2,z+.05,M.teak,g));
+ [[11.35,-3.75],[11.05,-4.35],[11.25,-4.95]].forEach(([x,z])=>cyl(.26,.28,.07,x,0,z,M.rock,g,9));
+ // lily pads
+ [[-.9,.55],[.6,-.75],[1.3,.45],[-.3,-.6],[.1,.85]].forEach(([dx,dz],i)=>{const m=cyl(.22,.22,.01,cx+dx,.072,cz+dz,M.lily,g,14);m.castShadow=false;
+   if(i%2===0){const f=mesh(new THREE.SphereGeometry(.07,8,6),M.lotus,g);f.position.set(cx+dx+.05,.12,cz+dz);}});
+ // koi
+ for(let i=0;i<7;i++){const k=new THREE.Group();const b=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),i%3===1?M.koiW:M.koiO);b.scale.set(.2,.045,.065);k.add(b);
+   const t=new THREE.Mesh(new THREE.ConeGeometry(.06,.14,6),i%2?M.koiO:M.koiW);t.rotation.z=Math.PI/2;t.position.x=-.24;t.scale.z=.4;k.add(t);
+   if(i%3===0){const sp=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),M.koiW);sp.position.set(.06,.03,0);sp.scale.y=.4;k.add(sp);}
+   g.add(k);const a=.75+(i%4)*.3,bz=a*.62,sp=(.22+(i%3)*.08)*(i%2?1:-1),ph=i*.9;
+   const at=s=>{const p=ph+s*sp;k.position.set(cx+a*Math.cos(p),.045,cz+bz*Math.sin(p));const dx=-a*Math.sin(p)*sp,dz=bz*Math.cos(p)*sp;k.rotation.y=Math.atan2(-dz,dx);};
+   at(0);ANIM.push(at);}
+ // bamboo clump behind the waterfall and a red-leaved accent tree
+ for(let i=0;i<9;i++){const x=16.75+(i%3)*.22,z=-9.6+Math.floor(i/3)*.25,h=3.6+(i%4)*.5;cyl(.035,.045,h,x,0,z,M.bamboo,g,6);
+   const l=mesh(new THREE.IcosahedronGeometry(.35,0),M.leaf2,g);l.position.set(x,h,z);l.scale.set(1,1.6,1);}
+ cyl(.07,.1,1.3,12.5,0,-9.4,M.bark,g,7);[[12.5,1.75,-9.4,.75],[12.95,1.5,-9.1,.5],[12.1,1.55,-9.7,.55]].forEach(([x,y,z,r])=>{const m=mesh(new THREE.IcosahedronGeometry(r,1),M.maple,g);m.position.set(x,y,z);m.scale.y=.7;});
+}
 
 /* ---------- plinth & floors ---------- */
 const Y0=.45,H=3.3,Y1=Y0+H,S1=Y1+.2,H2=3.2,Y2=S1+H2;
@@ -444,6 +489,7 @@ label('Roof terrace + pergola',2.3,S1+1.4,-6.6,'ff');
 label('Solar panels',-6.8,Y2+1.6,4.6,'ff');
 label('Brick jaali screen',-10.2,2.4,-4.5,'ff',1);
 label('Gate',18.1,2.8,0,'all',1);
+label('Koi pond',14,1.1,-6.2,'all',1);
 label('N ↑',0,.2,-11.6,'all',1);
 const v3=new THREE.Vector3(),rc=new THREE.Raycaster(),dir=new THREE.Vector3();let fr=0;
 const see=new Set([M.glass,M.jaali,M.leaf,M.leaf2,M.palm]);
@@ -456,11 +502,11 @@ function placeLabels(w,h){const chk=fr++%8===0;for(const L of LB){const on=st.la
   L.e.style.display='block';L.e.style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-50%)`;}}
 
 /* ---------- views ---------- */
-const VIEWS={aerial:[[27,21,29],[0,2,0]],court:[[5.6,6.4,6.2],[-.6,1.4,-.8]],front:[[21.5,3.4,10],[8,2.8,-.5]],west:[[-27,9,-15],[-7,3.6,0]],plan:[[0,46,.01],[0,0,0]]};
+const VIEWS={aerial:[[27,21,29],[0,2,0]],court:[[5.6,6.4,6.2],[-.6,1.4,-.8]],front:[[21.5,3.4,10],[8,2.8,-.5]],west:[[-27,9,-15],[-7,3.6,0]],pond:[[12.9,3.1,-.6],[14.2,.2,-6.6]],plan:[[0,46,.01],[0,0,0]]};
 let tw=null;
 function go(v,instant){const [p,t]=VIEWS[v];document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  st.min=v==='court'||v==='front'||v==='west';
-  if(v==='plan')setRoofs(false);else if(v==='court'||v==='aerial'||v==='front'||v==='west')setRoofs(true);
+  st.min=v==='court'||v==='front'||v==='west'||v==='pond';
+  if(v==='plan')setRoofs(false);else setRoofs(true);
   const to={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)};
   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){cam.position.copy(to.p);ctl.target.copy(to.t);tw=null;return;}
   tw={fp:cam.position.clone(),ft:ctl.target.clone(),to,s:performance.now()};}
@@ -472,11 +518,12 @@ document.querySelectorAll('#seasons button').forEach(b=>b.addEventListener('clic
 $('#hour').addEventListener('input',e=>{st.hour=+e.target.value;setSun();});
 
 /* ---------- loop ---------- */
-let W=0,Hh=0;
+let W=0,Hh=0;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function size(){const w=view.clientWidth,h=view.clientHeight;if(w===W&&h===Hh)return;W=w;Hh=h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?55:40;cam.updateProjectionMatrix();}
 const ro=new ResizeObserver(size);ro.observe(view);
 function loop(now){requestAnimationFrame(loop);size();
   if(tw){const k=Math.min(1,(now-tw.s)/1100),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;cam.position.lerpVectors(tw.fp,tw.to.p,e);ctl.target.lerpVectors(tw.ft,tw.to.t,e);if(k>=1)tw=null;}
+  if(!RM)ANIM.forEach(f=>f(now/1000));
   ctl.update();R.render(S,cam);placeLabels(W,Hh);}
 setSun();go('aerial',true);size();$('#load').remove();requestAnimationFrame(loop);
 window.__setView=(v)=>go(v,true);

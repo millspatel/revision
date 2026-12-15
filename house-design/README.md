@@ -1,6 +1,6 @@
 # Aangan courtyard house: concept 3D model
 
-A modern home for a composite Indian climate (about 22°N), built around an open-to-sky courtyard (aangan) with a neem tree on a raised platform.
+A modern home for a composite Indian climate (about 22°N), built around an open-to-sky courtyard (aangan) with a neem tree on a raised platform, and a Japanese-style koi pond in the north-east front garden.
 
 - `index.html` is an interactive Three.js model. Open it in a browser to orbit, switch views, lift the roofs to see the plan, and move the sun through June, March and December.
 - `aangan-house.glb` is the same model as a glTF binary. It opens in Blender, Windows 3D Viewer, SketchUp (with a glTF importer) or https://gltf-viewer.donmccurdy.com. The units are metres, and north is -Z.
