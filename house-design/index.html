@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aangan courtyard house</title>
-<meta name="claude:search" content="An interactive 3D model of a modern Indian courtyard house built around an open-to-sky aangan with a neem tree on a raised platform. Orbit, zoom, switch views, lift the roofs to see the floor plan, and move the sun through summer and winter to see how the overhangs, jaali screen and courtyard shade the home. A Japanese-style koi pond with a waterfall and stone lantern sits in the front garden, the floors are polished red oxide, and the pooja room holds a small marble mandir. Includes climate design notes and a room area schedule, like an architect's concept presentation.">
+<meta name="claude:search" content="An interactive 3D model of a modern Indian courtyard house built around an open-to-sky aangan with a neem tree on a raised platform. Orbit, zoom, switch views, lift the roofs to see the floor plan, and move the sun through summer and winter to see how the overhangs, jaali screen and courtyard shade the home. A Japanese-style koi pond with a waterfall and stone lantern sits in the front garden, the floors are polished red oxide, and the pooja room holds a small marble mandir. The roof terraces carry planters, a lawn and a kitchen garden, and the main hall has a sofa lounge and a traditional baithak. Includes climate design notes and a room area schedule, like an architect's concept presentation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;700&display=swap" rel="stylesheet">
@@ -76,6 +76,7 @@ small{color:var(--mute);font-size:13.5px}
     <button data-v="front" aria-pressed="false">Entrance</button>
     <button data-v="west" aria-pressed="false">West jaali</button>
     <button data-v="pond" aria-pressed="false">Koi pond</button>
+    <button data-v="hall" aria-pressed="false">Main hall</button>
     <button data-v="mandir" aria-pressed="false">Mandir</button>
     <button data-v="plan" aria-pressed="false">Floor plan</button>
   </div>
@@ -138,6 +139,8 @@ const FEAT=[
  ['Red oxide floors','The deep red floors in the living areas, verandah and bedrooms are red oxide flooring: cement mixed with red oxide pigment, troweled by hand and polished smooth. The dense screed holds the night coolness, so it feels cool to bare feet through the day, and it is seamless, so there are no joints for dust.','Kerala and Chettinad homes'],
  ['A small marble mandir','The pooja room sits in the north-east corner (Ishan kona). Its marble mandir stands against the east wall, so you pray facing east. It has a curved shikhara, a kalash and flag, bells, a diya, brass samai lamps and a rangoli in front. A high north window lets light in and lets lamp and incense smoke out.','Vastu, Nagara temple form'],
  ['Koi pond in the north-east garden','A Japanese-style pond with rocks, a small waterfall, a stone lantern, lilies and a teak viewing deck. In the north-east it gets gentle morning sun, and the house shades it from the harsh afternoon sun. That matters because koi suffer once the water passes about 30°C. It is in view from the sit-out and the living room, away from the courtyard tree, and the north-east is also where Vastu places water.','Japanese garden, Vastu'],
+ ['Planted roof terraces','Brick planters with bougainvillea, grasses and shrubs line the parapets. Potted champa trees stand at the terrace corners, a creeper covers the pergola, a grass patch with two loungers sits on the east terrace, and raised herb and tomato beds catch the sun on the south terrace. Soil and leaves shade the slab, so less heat reaches the rooms below.','Roof garden'],
+ ['A main hall with two ways to sit','The 4.5 × 9 m hall has two seating areas, with a clear walk between them from the front door to the courtyard. The north half is a sofa lounge on a dhurrie rug: an indigo sofa, two cane armchairs, a carved teak table with a brass urli, lamps and a Pichwai painting. The south half is a baithak: a low teak takht with a gaddi and bolsters, a chowki, floor poufs, a jharokha frame and brass lanterns. Two ceiling fans keep the air moving.','Baithak, jharokha, Pichwai'],
  ['Roof terraces and solar','Flat roofs become terraces for winter evenings and sleeping out; a pergola shades the north terrace. Panels on the upper roof face south at about 20°.','Modern addition'],
 ];
 const RISK=[
@@ -147,6 +150,7 @@ const RISK=[
  ['Your climate may differ','This is tuned for composite climates (Delhi, Lucknow, Nagpur). In hot-dry Rajasthan, use smaller openings and thicker walls. In warm-humid Kerala or Mumbai, use more openings and steeper roofs. In the hills, the courtyard should collect sun rather than shade.'],
  ['Get it checked by professionals','This is a concept model. The sizes are plausible, but a licensed architect and structural engineer need to fit it to your plot, the local by-laws (setbacks, coverage, FAR) and your soil before it can be built.'],
  ['Red oxide needs a skilled mason','Red oxide is cheaper than marble or granite, but good layers are now hard to find. A poorly laid floor shows hairline cracks and patchy colour, and the red slowly wears in heavy-traffic paths. It needs mopping without harsh cleaners, and a coat of wax or a sealer every year or two to keep its shine.'],
+ ['A roof garden is weight and water on your slab','Wet soil weighs about 1,800 kg per m³, so the slab and parapets must be designed for the planters from the start, not added later. You also need proper waterproofing, a root barrier, drainage cells and outlets that don’t clog. Otherwise a roof garden is the most common cause of leaks in the rooms below. Keep big planters over beams and walls, and use lightweight potting mix.'],
  ['A koi pond is a running cost','Koi need water at least 1 m deep, a pump and filter running all the time (about 100–200 W), a weekly partial water change and shade over 40–60% of the surface in May and June. Fit a grille just under the surface if small children visit. Japanese maple will not survive the plains, so the red tree here stands in for a cordyline or red bougainvillea.'],
  ['Leaf litter and upkeep','A tree over tiled roofs drops leaves into the valleys and gutters. Budget for cleaning before every monsoon.'],
 ];
@@ -155,7 +159,7 @@ $('#risk').innerHTML=RISK.map(f=>`<div class="f"><h3>${esc(f[0])}</h3><p>${esc(f
 
 /* rooms: name, x1,z1,x2,z2, level, floor */
 const ROOMS=[
- ['Living room',4.5,-4.5,9,4.5,0,'kota'],
+ ['Main hall',4.5,-4.5,9,4.5,0,'kota'],
  ['Pooja room',4.5,-8,9,-4.5,0,'marble'],
  ['Guest bedroom',4.5,4.5,9,8,0,'wood'],
  ['Dining',0,-8,4.5,-4.5,0,'kota'],
@@ -219,7 +223,7 @@ const M={
  wall:std('#f1ebe1'),plinth:std('#8b7f6c'),slab:std('#e6dfd3'),teak:std('#6a3d1f',{roughness:.7}),
  glass:std('#7fa6b6',{roughness:.08,metalness:.3,transparent:true,opacity:.38}),
  tile:std('#ffffff',{map:tileT,side:THREE.DoubleSide}),stone:std('#ffffff',{map:stoneT}),
- kota:std('#ffffff',{map:kotaT,roughness:.3,metalness:.05}),wood:std('#ffffff',{map:woodT,roughness:.3,metalness:.05}),marble:std('#ece8e0',{roughness:.4}),
+ kota:std('#ffffff',{map:kotaT,roughness:.5}),wood:std('#ffffff',{map:woodT,roughness:.5}),marble:std('#ece8e0',{roughness:.4}),
  floorTile:std('#d9cbb4'),grass:std('#ffffff',{map:grassT}),road:std('#55524d'),pave:std('#b9ab95'),
  jaali:std('#ffffff',{map:jaaliT,alphaTest:.5,side:THREE.DoubleSide}),
  brick:std('#b5582f'),leaf:std('#4f7a2b',{flatShading:true}),leaf2:std('#6a913a',{flatShading:true}),
@@ -394,9 +398,52 @@ function bed(x1,z1,x2,z2,y,par){bx(x1,y,z1,x2,y+.35,z2,M.teak,par);bx(x1+.05,y+.
 bed(4.65,5.35,6.65,7.15,Y0);bed(-.9,5.35,1.1,7.15,Y0);bed(-8.85,2.6,-6.85,4.4,Y0);bed(-8.85,4.2,-6.85,6.0,S1,G.top);
 bx(-8.85,Y0,2.5,-8.7,Y0+1.2,4.5,M.teak);bx(4.65,Y0,5.25,4.8,Y0+1.2,7.25,M.teak);bx(-.9,Y0,5.25,-.75,Y0+1.2,7.25,M.teak);
 // living
-bx(6.2,Y0,-3.9,8.6,Y0+.45,-3.1,M.cush);bx(6.2,Y0+.45,-4.2,8.6,Y0+.9,-3.9,M.cush);
-bx(6.2,Y0,3.1,8.6,Y0+.45,3.9,M.cush);bx(6.2,Y0+.45,3.9,8.6,Y0+.9,4.2,M.cush);
-bx(6.6,Y0,-1.3,8.2,Y0+.01,1.3,M.brick,G.gf,false);bx(6.9,Y0,-.6,7.9,Y0+.42,.6,M.teak);
+{const g=G.gf;
+ Object.assign(M,{indigo:std('#2f4a7a'),mustard:std('#c48e22'),madder:std('#a8322b'),cane:std('#c9a26b'),brass:std('#d4a640',{metalness:.25,roughness:.35}),
+  shade:std('#f6e3b8',{emissive:'#ffcc7a',emissiveIntensity:.35}),
+  rug:std('#ffffff',{map:tex(256,(x,s)=>{x.fillStyle='#a8322b';x.fillRect(0,0,s,s);x.fillStyle='#efe0c4';x.fillRect(16,16,s-32,s-32);x.fillStyle='#2f4a7a';x.fillRect(28,28,s-56,s-56);
+   x.fillStyle='#d9a321';for(let i=0;i<5;i++)for(let j=0;j<5;j++){const cx=54+i*37,cy=54+j*37;x.beginPath();x.moveTo(cx,cy-12);x.lineTo(cx+12,cy);x.lineTo(cx,cy+12);x.lineTo(cx-12,cy);x.fill();}})}),
+  pichwai:std('#ffffff',{map:tex(256,(x,s)=>{x.fillStyle='#c99a2e';x.fillRect(0,0,s,s);x.fillStyle='#1f4d3a';x.fillRect(12,12,s-24,s-24);
+   for(let i=0;i<14;i++){const cx=30+(i%7)*33,cy=i<7?60:190;x.fillStyle='#f2a5b8';x.beginPath();x.arc(cx,cy,13,0,7);x.fill();x.fillStyle='#6fa35a';x.beginPath();x.arc(cx,cy+22,9,0,7);x.fill();}
+   x.fillStyle='#f4efe6';x.beginPath();x.ellipse(128,128,46,26,0,0,7);x.fill();x.fillStyle='#c99a2e';x.beginPath();x.arc(128,118,9,0,7);x.fill();})})});
+ // --- sofa lounge (north half), set on a dhurrie rug
+ {const r=bx(5.35,Y0,-4.15,8.35,Y0+.012,-1.3,M.rug,g,false);}
+ bx(5.55,Y0,-4.32,8.15,Y0+.2,-3.4,M.teak,g);bx(5.62,Y0+.2,-4.15,8.08,Y0+.44,-3.45,M.indigo,g);bx(5.62,Y0+.2,-4.32,8.08,Y0+.9,-4.12,M.indigo,g);
+ bx(5.5,Y0,-4.32,5.66,Y0+.62,-3.4,M.teak,g);bx(8.04,Y0,-4.32,8.2,Y0+.62,-3.4,M.teak,g);
+ [[5.95,M.mustard],[6.55,M.madder],[7.15,M.mustard],[7.7,M.madder]].forEach(([x,m])=>{const c=bx(x-.2,Y0+.44,-4.1,x+.2,Y0+.8,-3.98,m,g);c.rotation.x=-.2;});
+ // two cane armchairs facing the sofa
+ [6.0,7.65].forEach(x=>{bx(x-.38,Y0+.38,-1.95,x+.38,Y0+.48,-1.25,M.cane,g);bx(x-.38,Y0+.48,-1.35,x+.38,Y0+1.0,-1.25,M.cane,g);
+   bx(x-.38,Y0+.48,-1.95,x-.3,Y0+.7,-1.25,M.cane,g);bx(x+.3,Y0+.48,-1.95,x+.38,Y0+.7,-1.25,M.cane,g);
+   [[-.33,-1.9],[.33,-1.9],[-.33,-1.3],[.33,-1.3]].forEach(([dx,z])=>bx(x+dx-.03,Y0,z-.03,x+dx+.03,Y0+.38,z+.03,M.teak,g));
+   bx(x-.32,Y0+.48,-1.9,x+.32,Y0+.58,-1.38,M.mustard,g);});
+ // carved teak coffee table with brass urli of flowers
+ bx(6.25,Y0+.34,-3.05,7.45,Y0+.4,-2.3,M.teak,g);[[6.3,-3.0],[7.4,-3.0],[6.3,-2.35],[7.4,-2.35]].forEach(([x,z])=>bx(x-.04,Y0,z-.04,x+.04,Y0+.34,z+.04,M.teak,g));
+ cyl(.22,.12,.1,6.85,Y0+.4,-2.68,M.brass,g,16);[[-.07,0],[.07,.04],[0,-.07]].forEach(([dx,dz],i)=>{const f=mesh(new THREE.SphereGeometry(.06,8,6),i?M.marig:M.lotus,g);f.position.set(6.85+dx,Y0+.53,-2.68+dz);});
+ // side tables + lamps
+ [5.2,8.55].forEach(x=>{bx(x-.2,Y0,-4.2,x+.2,Y0+.5,-3.8,M.teak,g);cyl(.06,.08,.3,x,Y0+.5,-4.0,M.brass,g,10);const sh=mesh(new THREE.CylinderGeometry(.1,.17,.22,14),M.shade,g);sh.position.set(x,Y0+.91,-4.0);});
+ // pichwai painting above the sofa
+ {const pw=mesh(new THREE.PlaneGeometry(1.6,1.05),M.pichwai,g,false);pw.position.set(6.85,Y0+1.75,-4.37);}
+ // --- baithak (south half): low takht with gaddi, bolsters and a chowki
+ bx(5.3,Y0,3.35,8.5,Y0+.28,4.3,M.teak,g);bx(5.35,Y0+.28,3.4,8.45,Y0+.4,4.28,M.cloth,g);
+ [5.9,6.9,7.9].forEach((x,i)=>{const b=mesh(new THREE.CylinderGeometry(.13,.13,.75,14),[M.madder,M.mustard,M.madder][i],g);b.rotation.z=Math.PI/2;b.position.set(x,Y0+.53,4.12);});
+ [[5.55,3.7],[8.25,3.7]].forEach(([x,z])=>{const b=mesh(new THREE.CylinderGeometry(.12,.12,.6,14),M.indigo,g);b.rotation.x=Math.PI/2;b.position.set(x,Y0+.52,z);});
+ bx(6.4,Y0+.26,2.3,7.4,Y0+.32,2.95,M.teak,g);[[6.45,2.35],[7.35,2.35],[6.45,2.9],[7.35,2.9]].forEach(([x,z])=>bx(x-.04,Y0,z-.04,x+.04,Y0+.26,z+.04,M.teak,g));
+ cyl(.05,.07,.12,6.9,Y0+.32,2.62,M.brass,g,10);
+ [[5.7,2.0,M.mustard],[8.1,2.0,M.madder],[6.9,1.65,M.indigo]].forEach(([x,z,m])=>cyl(.28,.28,.34,x,Y0,z,m,g,16));
+ // carved jharokha frame over the takht
+ {const z=4.37,y=Y0+1.0;bx(6.15,y,z-.06,7.65,y+.1,z,M.teak,g);bx(6.15,y+1.2,z-.08,7.65,y+1.32,z,M.teak,g);bx(6.15,y,z-.06,6.27,y+1.2,z,M.teak,g);bx(7.53,y,z-.06,7.65,y+1.2,z,M.teak,g);
+  const a=mesh(new THREE.TorusGeometry(.6,.05,6,16,Math.PI),M.teak,g);a.position.set(6.9,y+1.32,z-.04);bx(6.3,y+.12,z-.02,7.5,y+1.2,z,M.jaali,g,false);}
+ // brass hanging lanterns over the baithak
+ [6.2,7.6].forEach(x=>{cyl(.006,.006,.9,x,Y1-.9,3.1,M.brass,g,4);const l=cyl(.09,.12,.24,x,Y1-1.14,3.1,M.shade,g,8);cyl(.13,.02,.12,x,Y1-.92,3.1,M.brass,g,8);});
+ // potted plants flanking the courtyard door and in the corner
+ [[4.95,-2.2,1.3],[4.95,2.2,1.3],[8.55,-1.3,1.6],[8.55,1.3,1.0]].forEach(([x,z,h])=>{cyl(.2,.15,.42,x,Y0,z,M.brass,g,12);
+   for(let i=0;i<5;i++){const l=mesh(new THREE.ConeGeometry(.07,h*.8,4),M.leaf2,g);l.position.set(x+Math.cos(i*1.3)*.06,Y0+.42+h*.4,z+Math.sin(i*1.3)*.06);l.rotation.set(Math.cos(i*2)*.35,0,Math.sin(i*2)*.35);}});
+ // two ceiling fans (they turn)
+ [-2.6,2.6].forEach(z=>{cyl(.02,.02,.45,6.85,Y1-.45,z,M.steel,g,6);const fan=new THREE.Group();fan.position.set(6.85,Y1-.5,z);g.add(fan);
+   const hub=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.12,14),M.teak);fan.add(hub);
+   for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.6,.015,.11),M.teak);b.position.set(Math.cos(i*2.094)*.38,0,Math.sin(i*2.094)*.38);b.rotation.y=-i*2.094;fan.add(b);}
+   ANIM.push(t=>{fan.rotation.y=t*4;});});
+}
 // thinnai benches on front sit-out
 bx(9.15,Y0,-2.9,9.65,Y0+.45,-.85,M.plinth);bx(9.15,Y0,.85,9.65,Y0+.45,2.9,M.plinth);
 // dining & kitchen
@@ -473,6 +520,31 @@ const yo=S1,yi=Y0+2.6;
  for(let x=.5;x<=4.1;x+=.4)bx(x-.04,S1+2.7,-8.4,x+.04,S1+2.84,-4.9,M.teak,G.top);
  bx(1.4,S1,-7.4,3.2,S1+.42,-6.9,M.teak,G.top);[[1.6,3.0]].forEach(()=>{});
  [[6.5,-6.5],[8.3,6.8],[7.5,0]].forEach(([x,z])=>{cyl(.25,.18,.45,x,S1,z,M.brick,G.top);const m=mesh(new THREE.IcosahedronGeometry(.4,0),M.bush,G.top);m.position.set(x,S1+.8,z);});}
+/* ---------- roof gardens ---------- */
+{const g=G.top;Object.assign(M,{soil:std('#4a3426'),bougain:std('#d9357a',{flatShading:true}),turf:std('#6f9a3f'),tomato:std('#d8432c')});
+ const planter=(x1,z1,x2,z2)=>{bx(x1,S1,z1,x2,S1+.5,z2,M.brick,g);bx(x1+.06,S1+.5,z1+.06,x2-.06,S1+.52,z2-.06,M.soil,g,false);
+   const along=Math.abs(x2-x1)>Math.abs(z2-z1),L=along?x2-x1:z2-z1,n=Math.floor(L/.65);
+   for(let i=0;i<n;i++){const t=(i+.5)/n,x=along?x1+t*(x2-x1):(x1+x2)/2,z=along?(z1+z2)/2:z1+t*(z2-z1),k=i%4;
+     if(k===1){[-.12,0,.12].forEach(d=>{const c=mesh(new THREE.ConeGeometry(.05,.75,4),M.leaf2,g);c.position.set(x+(along?d:0),S1+.9,z+(along?0:d));c.rotation.z=d*2;});}
+     else{const m=mesh(new THREE.IcosahedronGeometry(.3+(i%3)*.06,0),k===3?M.bougain:k===2?M.leaf:M.bush,g);m.position.set(x,S1+.78,z);m.scale.y=.8;}}};
+ planter(-4.3,-8.42,.25,-7.9);planter(4.45,-8.42,9.38,-7.9);
+ planter(-4.3,7.9,9.38,8.42);
+ planter(8.9,-7.6,9.42,-3.9);planter(8.9,3.9,9.42,7.6);
+ // potted frangipani (champa) trees at terrace corners
+ const potTree=(x,z)=>{cyl(.38,.3,.6,x,S1,z,M.brick,g,12);cyl(.05,.08,1.0,x,S1+.6,z,M.bark,g,6);
+   [[0,1.85,0,.55],[.35,1.7,.2,.4],[-.3,1.75,-.2,.42]].forEach(([dx,y,dz,r],i)=>{const m=mesh(new THREE.IcosahedronGeometry(r,0),i?M.leaf2:M.leaf,g);m.position.set(x+dx,S1+y,z+dz);m.scale.y=.7;});
+   [[.2,2.05,.1],[-.25,1.95,-.1],[.05,2.1,-.25]].forEach(([dx,y,dz])=>{const f=mesh(new THREE.SphereGeometry(.07,6,4),M.cloth,g);f.position.set(x+dx,S1+y,z+dz);});};
+ potTree(-3.7,-5.4);potTree(8.6,-5.2);potTree(-3.7,5.4);potTree(8.6,5.2);
+ // creeper over the pergola
+ for(let i=0;i<9;i++){const m=mesh(new THREE.IcosahedronGeometry(.45,0),i%3?M.leaf2:M.bougain,g);m.position.set(.6+(i%3)*1.6,S1+2.95,-8.0+Math.floor(i/3)*1.3);m.scale.set(1.3,.35,1);}
+ // kitchen garden beds on the sunny south terrace
+ [[.2,5.2,3.4,5.95],[.2,6.45,3.4,7.2]].forEach(([x1,z1,x2,z2],b)=>{bx(x1,S1,z1,x2,S1+.4,z2,M.teak,g);bx(x1+.05,S1+.4,z1+.05,x2-.05,S1+.42,z2-.05,M.soil,g,false);
+   for(let i=0;i<8;i++){const x=x1+.25+i*.39,z=(z1+z2)/2;if(b===0){const m=mesh(new THREE.IcosahedronGeometry(.16,0),M.leaf2,g);m.position.set(x,S1+.58,z);if(i%2){const t=mesh(new THREE.SphereGeometry(.05,6,4),M.tomato,g);t.position.set(x+.08,S1+.62,z+.08);}}
+     else{const c=mesh(new THREE.ConeGeometry(.08,.35,5),M.leaf,g);c.position.set(x,S1+.6,z);}}});
+ // grass lawn and loungers on the east terrace
+ bx(5.1,S1,-3.4,8.7,S1+.06,3.4,M.turf,g,false);
+ [-1,1].forEach(z=>{bx(6.3,S1+.06,z-.32,8.2,S1+.3,z+.32,M.teak,g);const b=bx(5.7,S1+.3,z-.32,6.4,S1+.36,z+.32,M.teak,g);b.position.y+=.18;b.rotation.z=-.5;bx(6.5,S1+.3,z-.28,8.1,S1+.38,z+.28,M.cloth,g);});
+}
 // front sit-out roof
 quad(P(9.1,yo,-3.5),P(9.1,yo,3.5),P(12.0,Y0+2.75,3.5),P(12.0,Y0+2.75,-3.5),M.tile,G.top);
 [-3.0,3.0].forEach(z=>{bx(11.35,Y0,z-.2,11.75,Y0+.35,z+.2,M.plinth,G.top);cyl(.12,.14,2.1,11.55,Y0+.35,z,M.teak,G.top,12);});
@@ -527,6 +599,10 @@ label('Courtyard (aangan) + neem tree',0,2.2,1.6,'all',1);
 label('Verandah',3.75,Y0+1.2,-3.75,'gf');
 label('Sit-out with thinnai',11,Y0+1.3,2.2,'all',1);
 label('Roof terrace + pergola',2.3,S1+1.4,-6.6,'ff');
+label('Roof garden + lawn',6.9,S1+1.2,0,'ff');
+label('Kitchen garden',1.8,S1+1.2,6.2,'ff');
+label('Sofa lounge',6.85,Y0+1.5,-2.7,'gf',1);
+label('Baithak',6.9,Y0+1.4,3.0,'gf',1);
 label('Solar panels',-6.8,Y2+1.6,4.6,'ff');
 label('Brick jaali screen',-10.2,2.4,-4.5,'ff',1);
 label('Gate',18.1,2.8,0,'all',1);
@@ -544,11 +620,11 @@ function placeLabels(w,h){const chk=fr++%8===0;for(const L of LB){const on=st.la
   L.e.style.display='block';L.e.style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-50%)`;}}
 
 /* ---------- views ---------- */
-const VIEWS={aerial:[[27,21,29],[0,2,0]],court:[[5.6,6.4,6.2],[-.6,1.4,-.8]],front:[[21.5,3.4,10],[8,2.8,-.5]],west:[[-27,9,-15],[-7,3.6,0]],pond:[[12.9,3.1,-.6],[14.2,.2,-6.6]],mandir:[[4.9,3.3,-5.0],[8.4,1.7,-6.25]],plan:[[0,46,.01],[0,0,0]]};
+const VIEWS={aerial:[[27,21,29],[0,2,0]],court:[[5.6,6.4,6.2],[-.6,1.4,-.8]],front:[[21.5,3.4,10],[8,2.8,-.5]],west:[[-27,9,-15],[-7,3.6,0]],pond:[[12.9,3.1,-.6],[14.2,.2,-6.6]],hall:[[5.1,8.4,0],[7.3,.3,0]],mandir:[[4.9,3.3,-5.0],[8.4,1.7,-6.25]],plan:[[0,46,.01],[0,0,0]]};
 let tw=null;
 function go(v,instant){const [p,t]=VIEWS[v];document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  st.min=v==='court'||v==='front'||v==='west'||v==='pond'||v==='mandir';
-  if(v==='plan'||v==='mandir')setRoofs(false);else setRoofs(true);
+  st.min=['court','front','west','pond','mandir','hall'].includes(v);
+  if(v==='plan'||v==='mandir'||v==='hall')setRoofs(false);else setRoofs(true);
   const to={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)};
   if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){cam.position.copy(to.p);ctl.target.copy(to.t);tw=null;return;}
   tw={fp:cam.position.clone(),ft:ctl.target.clone(),to,s:performance.now()};}
