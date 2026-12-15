@@ -1,0 +1,8 @@
+# Aangan courtyard house: concept 3D model
+
+A modern home for a composite Indian climate (about 22°N), built around an open-to-sky courtyard (aangan) with a neem tree on a raised platform.
+
+- `index.html` is an interactive Three.js model. Open it in a browser to orbit, switch views, lift the roofs to see the plan, and move the sun through June, March and December.
+- `aangan-house.glb` is the same model as a glTF binary. It opens in Blender, Windows 3D Viewer, SketchUp (with a glTF importer) or https://gltf-viewer.donmccurdy.com. The units are metres, and north is -Z.
+
+Footprint 18 × 16 m, 324 m² (about 3,490 sq ft) built-up, 4 bedrooms plus a study. This is a concept design, not a construction drawing.

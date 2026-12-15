@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aangan courtyard house</title>
+<meta name="claude:search" content="An interactive 3D model of a modern Indian courtyard house built around an open-to-sky aangan with a neem tree on a raised platform. Orbit, zoom, switch views, lift the roofs to see the floor plan, and move the sun through summer and winter to see how the overhangs, jaali screen and courtyard shade the home. Includes climate design notes and a room area schedule, like an architect's concept presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17120f);--ink:light-dark(#2a1a10,#f2e9df);--mute:light-dark(#6d5a4c,#bfae9f);--line:light-dark(#eadfd4,#3a2d24);--terra:#b4532a;--terra2:light-dark(#b4532a,#e07a4c);--lime:light-dark(#f6f1ea,#221a15);--leaf:#5f7f35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Hind,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(26px,4vw,44px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+h3{font-size:19px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+#view{position:relative;height:min(82vh,760px);min-height:440px;background:#cfe3ef;overflow:hidden}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#hd{position:absolute;left:max(3vw,14px);top:14px;right:14px;pointer-events:none;color:#21160e;text-shadow:0 1px 10px #ffffffb0}
+#hd p{font-size:15.5px;margin:6px 0 0;max-width:46ch}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;color:#3a2a1e}
+.lb{position:absolute;left:0;top:0;pointer-events:none;background:#fffffff0;color:#2a1a10;font-size:13px;font-weight:500;line-height:1.2;padding:4px 8px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 4px #0003;transform:translate(-50%,-50%)}
+.lb.k{background:var(--terra);color:#fff}
+#bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:12px max(5vw,16px);background:var(--lime);border-bottom:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{font-size:14px;color:var(--mute);margin-right:4px}
+button{font:500 15px/1 Hind,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--terra2);outline-offset:2px}
+#tm{display:flex;align-items:center;gap:10px}
+#hour{width:min(220px,60vw);accent-color:var(--terra);height:44px}
+#hv{font-variant-numeric:tabular-nums;min-width:48px;font-weight:700}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 40px}
+.f{padding:16px 0;border-top:1px solid var(--line)}
+.f h3{margin-bottom:6px}
+.f p{color:var(--mute);margin:0;font-size:16px}
+.f b{color:var(--terra2);font-weight:500}
+.lead{font-size:clamp(18px,2vw,21px);max-width:60ch;margin-bottom:26px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px 56px}
+.rows{display:grid;gap:7px}
+.r{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:15.5px}
+.r i{display:block;height:20px;background:var(--terra);border-radius:2px}
+.r.o i{background:var(--leaf)}
+.r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.tot{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0 0 26px}
+.tot div{font-size:15px;color:var(--mute)}
+.tot strong{display:block;font-size:clamp(30px,4vw,44px);line-height:1.05;color:var(--ink)}
+.dark{background:#2a1a10;color:#f2e9df}
+.dark .f{border-color:#4a372a}.dark .f p{color:#cdbcad}.dark .f b{color:#f08a5a}
+small{color:var(--mute);font-size:13.5px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="view">
+  <canvas id="c" aria-label="3D model of the courtyard house. Drag to orbit, scroll or pinch to zoom."></canvas>
+  <div id="load">Loading the 3D model…</div>
+  <div id="hd">
+    <h1>Aangan courtyard house</h1>
+    <p>A 4-bedroom home of about 3,500 sq ft wrapped around an open-to-sky courtyard and its neem tree. Drag to orbit, scroll to zoom.</p>
+  </div>
+</div>
+
+<div id="bar">
+  <div class="grp" id="views"><span>View</span>
+    <button data-v="aerial" aria-pressed="true">Aerial</button>
+    <button data-v="court" aria-pressed="false">Into the courtyard</button>
+    <button data-v="front" aria-pressed="false">Entrance</button>
+    <button data-v="west" aria-pressed="false">West jaali</button>
+    <button data-v="plan" aria-pressed="false">Floor plan</button>
+  </div>
+  <div class="grp"><span>Show</span>
+    <button id="roofs" aria-pressed="true">Roofs &amp; upper floor</button>
+    <button id="labels" aria-pressed="true">Labels</button>
+  </div>
+  <div class="grp" id="seasons"><span>Sun</span>
+    <button data-s="23.44" aria-pressed="true">June</button>
+    <button data-s="0" aria-pressed="false">March</button>
+    <button data-s="-23.44" aria-pressed="false">December</button>
+  </div>
+  <div class="grp" id="tm"><label for="hour">Time</label><input id="hour" type="range" min="6.5" max="18" step="0.25" value="10.5"><span id="hv">10:30</span></div>
+</div>
+
+<section class="band">
+  <div class="in">
+    <h2>The courtyard does the cooling</h2>
+    <p class="lead">The plan is a modern take on the nalukettu and haveli: rooms face inward to a shaded aangan, so hot air rises out of the courtyard and draws cooler air through every room. Set for a composite climate at about 22°N, the band that covers most of central and north India.</p>
+    <div class="feat" id="feat"></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--lime)">
+  <div class="in">
+    <h2>Plan and areas</h2>
+    <div class="tot" id="tot"></div>
+    <div class="two">
+      <div><h3 style="margin-bottom:12px">Ground floor</h3><div class="rows" id="gf"></div></div>
+      <div><h3 style="margin-bottom:12px">First floor and open spaces</h3><div class="rows" id="ff"></div></div>
+    </div>
+    <p style="margin-top:18px"><small>Gross areas measured to wall centre lines on an 18 m × 16 m footprint, plot 32 m × 26 m. Concept stage, not for construction.</small></p>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="in">
+    <h2>Before you build</h2>
+    <div class="feat" id="risk"></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- text content ---------- */
+const FEAT=[
+ ['Open courtyard with a neem tree','The 6 × 6 m aangan acts as a chimney: warm air rises out, cooler air is pulled in through the rooms. The tree shades the paving and cools by transpiration, so the courtyard stays a few degrees below the street on summer afternoons.','Haveli, nalukettu'],
+ ['Roofs that slope inward','Terracotta-tiled roofs over the verandah pour monsoon rain into the courtyard, where it can drain to a recharge pit or sump instead of the street.','Kerala nadumuttam'],
+ ['Deep shade on every window','75 cm chajjas over windows, a 60 cm slab overhang and the verandah roof keep the high June sun off the glass, while the low December sun still reaches in. Try both on the sun buttons above.','Chajja, osari'],
+ ['A brick jaali on the west','A perforated brick screen stands 75 cm outside the west wall, the hottest face in the afternoon. It breaks up the sun but lets air and light through, so the inner wall stays cool.','Mughal and Rajasthani jaali'],
+ ['Service rooms as a heat buffer','Stairs, store, utility and baths sit on the west, so the living spaces are not the ones taking the late sun. Windows on that side are small.','Traditional zoning'],
+ ['Cross-ventilation in every room','Each room has an outer window and a door or window onto the verandah, so breezes pass straight through towards the courtyard.','Courtyard planning'],
+ ['Raised plinth','The house sits 45 cm above ground with a built-in sit-out bench, to keep monsoon water and damp out of the floors.','Thinnai, ota'],
+ ['Light, heavy, breathable materials','Lime-plastered walls reflect heat, 230 mm brick walls hold the night cool into the day, and Kota stone floors stay cool underfoot.','Lime, brick, Kota stone'],
+ ['Roof terraces and solar','Flat roofs become terraces for winter evenings and sleeping out; a pergola shades the north terrace. Panels on the upper roof face south at about 20°.','Modern addition'],
+];
+const RISK=[
+ ['Pick the tree for its roots','Peepal and banyan roots crack foundations and drains, so do not plant them here. A neem kept in a raised, lined planter is workable. Champa (frangipani) or a moringa are safer choices for a courtyard this size.'],
+ ['Plan the courtyard drain first','Inward roofs bring all the rain into one 36 m² space. It needs a properly sized drain, a sump or recharge pit, and a slope away from the rooms, or the aangan floods in the first heavy storm.'],
+ ['Security and insects','An open courtyard is a way in for monkeys, birds and burglars. Allow for a retractable grille or mesh over it, and mosquito mesh on the verandah doors.'],
+ ['Your climate may differ','This is tuned for composite climates (Delhi, Lucknow, Nagpur). In hot-dry Rajasthan, use smaller openings and thicker walls. In warm-humid Kerala or Mumbai, use more openings and steeper roofs. In the hills, the courtyard should collect sun rather than shade.'],
+ ['Get it checked by professionals','This is a concept model. The sizes are plausible, but a licensed architect and structural engineer need to fit it to your plot, the local by-laws (setbacks, coverage, FAR) and your soil before it can be built.'],
+ ['Leaf litter and upkeep','A tree over tiled roofs drops leaves into the valleys and gutters. Budget for cleaning before every monsoon.'],
+];
+$('#feat').innerHTML=FEAT.map(f=>`<div class="f"><h3>${esc(f[0])}</h3><p>${esc(f[1])} <b>${esc(f[2])}</b></p></div>`).join('');
+$('#risk').innerHTML=RISK.map(f=>`<div class="f"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join('');
+
+/* rooms: name, x1,z1,x2,z2, level, floor */
+const ROOMS=[
+ ['Living room',4.5,-4.5,9,4.5,0,'kota'],
+ ['Pooja room',4.5,-8,9,-4.5,0,'marble'],
+ ['Guest bedroom',4.5,4.5,9,8,0,'wood'],
+ ['Dining',0,-8,4.5,-4.5,0,'kota'],
+ ['Kitchen',-4.5,-8,0,-4.5,0,'tile'],
+ ['Bedroom 2',-1,4.5,4.5,8,0,'wood'],
+ ['Common bath',-4.5,4.5,-1,8,0,'tile','Bath'],
+ ['Utility & store',-9,-8,-4.5,-4.5,0,'tile'],
+ ['Stair hall',-9,-4.5,-4.5,1,0,'kota'],
+ ["Parents' bedroom",-9,1,-4.5,6,0,'wood'],
+ ["Parents' bath",-9,6,-4.5,8,0,'tile','Bath'],
+ ['Study',-9,-8,-4.5,-4.5,1,'wood'],
+ ['Upper lobby',-9,-4.5,-4.5,0,1,'kota'],
+ ['Master bath',-9,0,-6.5,2.5,1,'tile',0],
+ ['Dressing',-6.5,0,-4.5,2.5,1,'wood',0],
+ ['Master bedroom',-9,2.5,-4.5,8,1,'wood'],
+];
+const area=r=>(r[3]-r[1])*(r[4]-r[2]);
+const OPEN=[['Courtyard (aangan)',36],['Verandah around courtyard',45],['Front sit-out',15.6],['Roof terraces',112]];
+const gfRooms=ROOMS.filter(r=>!r[5]), ffRooms=ROOMS.filter(r=>r[5]);
+const max=Math.max(...ROOMS.map(area),...OPEN.map(o=>o[1]));
+const row=(n,a,o)=>`<div class="r${o?' o':''}"><span>${esc(n)}</span><i style="width:${(a/max*100).toFixed(1)}%"></i><em>${a.toFixed(1)} m²</em></div>`;
+$('#gf').innerHTML=gfRooms.map(r=>row(r[0],area(r))).join('');
+$('#ff').innerHTML=ffRooms.map(r=>row(r[0],area(r))).join('')+OPEN.map(o=>row(o[0],o[1],1)).join('');
+const gfA=18*16-36, ffA=4.5*16, sq=m=>Math.round(m*10.764/10)*10;
+$('#tot').innerHTML=[['Ground floor',gfA],['First floor',ffA],['Total built-up',gfA+ffA]].map(t=>`<div><strong>${t[1]} m²</strong>${esc(t[0])}, about ${sq(t[1]).toLocaleString('en-IN')} sq ft</div>`).join('')+`<div><strong>4 + study</strong>bedrooms</div>`;
+
+if(!window.THREE){$('#load').textContent='The 3D viewer could not load. Check your connection and reload.';}
+else{
+/* ---------- renderer ---------- */
+const view=$('#view'), cv=$('#c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1,0.1,500);
+const ctl=new THREE.OrbitControls(cam,cv);
+ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=2;ctl.maxDistance=120;
+const G={site:new THREE.Group(),gf:new THREE.Group(),top:new THREE.Group()};
+Object.values(G).forEach(g=>S.add(g));
+window.__scene=S;
+
+/* ---------- textures ---------- */
+function tex(sz,draw,rep){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');draw(x,sz);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4;if(rep)t.repeat.set(rep,rep);return t;}
+const tileT=tex(128,(x,s)=>{x.fillStyle='#a5482a';x.fillRect(0,0,s,s);for(let r=0;r<4;r++){const y=r*s/4;const g=x.createLinearGradient(0,y,0,y+s/4);g.addColorStop(0,'#c0603a');g.addColorStop(.75,'#a14527');g.addColorStop(1,'#6e2d18');x.fillStyle=g;x.fillRect(0,y,s,s/4);x.fillStyle='#7a321c';for(let k=0;k<4;k++)x.fillRect((k*s/4+(r%2)*s/8)%s,y,2,s/4);}});
+const stoneT=tex(128,(x,s)=>{x.fillStyle='#b9b2a2';x.fillRect(0,0,s,s);for(let i=0;i<2;i++)for(let j=0;j<2;j++){x.fillStyle=['#bdb5a4','#b0a897','#c4bcab','#aca492'][i*2+j];x.fillRect(i*64+2,j*64+2,60,60);}});
+const kotaT=tex(128,(x,s)=>{x.fillStyle='#8f9888';x.fillRect(0,0,s,s);x.fillStyle='#9aa392';x.fillRect(2,2,60,124);x.fillRect(66,2,60,124);});
+const woodT=tex(128,(x,s)=>{x.fillStyle='#9a6a3f';x.fillRect(0,0,s,s);for(let i=0;i<8;i++){x.fillStyle=i%2?'#8e5f37':'#a57447';x.fillRect(0,i*16,s,15);}});
+const grassT=tex(256,(x,s)=>{x.fillStyle='#7d9a4f';x.fillRect(0,0,s,s);for(let i=0;i<1400;i++){x.fillStyle=['#6f8d45','#88a65a','#76934a'][i%3];x.fillRect(Math.random()*s,Math.random()*s,2,3);}});
+grassT.repeat.set(40,40);
+const jaaliT=tex(128,(x,s)=>{x.fillStyle='#b5582f';x.fillRect(0,0,s,s);x.strokeStyle='#9c4826';x.lineWidth=3;x.strokeRect(0,0,s,s);x.globalCompositeOperation='destination-out';
+  const hole=(cx,cy,r)=>{x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath();x.fill();};
+  hole(64,64,30);[[0,0],[128,0],[0,128],[128,128]].forEach(p=>hole(p[0],p[1],30));
+  [[64,6],[64,122],[6,64],[122,64]].forEach(p=>{x.beginPath();x.arc(p[0],p[1],6,0,7);x.fill();});});
+
+/* ---------- materials ---------- */
+const std=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.88,metalness:0},o||{}));
+const M={
+ wall:std('#f1ebe1'),plinth:std('#8b7f6c'),slab:std('#e6dfd3'),teak:std('#6a3d1f',{roughness:.7}),
+ glass:std('#7fa6b6',{roughness:.08,metalness:.3,transparent:true,opacity:.38}),
+ tile:std('#ffffff',{map:tileT,side:THREE.DoubleSide}),stone:std('#ffffff',{map:stoneT}),
+ kota:std('#ffffff',{map:kotaT}),wood:std('#ffffff',{map:woodT}),marble:std('#ece8e0',{roughness:.4}),
+ floorTile:std('#d9cbb4'),grass:std('#ffffff',{map:grassT}),road:std('#55524d'),pave:std('#b9ab95'),
+ jaali:std('#ffffff',{map:jaaliT,alphaTest:.5,side:THREE.DoubleSide}),
+ brick:std('#b5582f'),leaf:std('#4f7a2b',{flatShading:true}),leaf2:std('#6a913a',{flatShading:true}),
+ bark:std('#5b4433'),palm:std('#5a8a33',{side:THREE.DoubleSide}),solar:std('#1c2a48',{roughness:.25,metalness:.5}),
+ cloth:std('#efe6d6'),cush:std('#b4532a'),steel:std('#8d8d8d',{metalness:.6,roughness:.4}),
+ bush:std('#3f6b26',{flatShading:true}),water:std('#4a7d8c',{roughness:.1,metalness:.2})
+};
+const plinthMats=[M.plinth,M.plinth,M.kota,M.plinth,M.plinth,M.plinth];
+
+/* ---------- builders ---------- */
+function mesh(geo,mat,par,shadow=true){const m=new THREE.Mesh(geo,mat);m.castShadow=shadow;m.receiveShadow=true;(par||G.gf).add(m);return m;}
+function bx(x1,y1,z1,x2,y2,z2,mat,par,shadow){const w=Math.abs(x2-x1),h=Math.abs(y2-y1),d=Math.abs(z2-z1);const m=mesh(new THREE.BoxGeometry(w,h,d),mat,par,shadow);m.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);return m;}
+function cyl(r1,r2,h,x,y,z,mat,par,seg=16){const m=mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat,par);m.position.set(x,y+h/2,z);return m;}
+// world-UV box faces for textured floors
+function uvWorld(m,scale){const g=m.geometry,p=g.attributes.position,uv=g.attributes.uv,n=g.attributes.normal;m.updateMatrixWorld();const v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);const ny=Math.abs(n.getY(i)),nx=Math.abs(n.getX(i));uv.setXY(i,(ny>.5?v.x:nx>.5?v.z:v.x)/scale,(ny>.5?v.z:v.y)/scale);}uv.needsUpdate=true;return m;}
+function quad(a,b,c,d,mat,par){// a,b outer edge, c,d inner; uv in metres
+  const g=new THREE.BufferGeometry();const P=[a,b,c,a,c,d];const pos=[],uv=[];
+  const e=new THREE.Vector3().subVectors(b,a).normalize();
+  for(const p of P){pos.push(p.x,p.y,p.z);const r=new THREE.Vector3().subVectors(p,a);const u=r.dot(e);uv.push(u,r.sub(e.clone().multiplyScalar(u)).length());}
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+  return mesh(g,mat,par);}
+
+const T=0.23;
+function frame(axis,f,a,b,y1,y2,par){const k=.07,d=.16;
+  const F=(s1,s2,ya,yb)=>axis==='x'?bx(s1,ya,f-d/2,s2,yb,f+d/2,M.teak,par):bx(f-d/2,ya,s1,f+d/2,yb,s2,M.teak,par);
+  F(a,a+k,y1,y2);F(b-k,b,y1,y2);F(a,b,y2-k,y2);F(a,b,y1,y1+k);}
+function wall(axis,f,a1,a2,y0,h,ops,out,par){
+  par=par||G.gf;
+  const seg=(s1,s2,ya,yb)=>{if(s2-s1<.01||yb-ya<.01)return;axis==='x'?bx(s1,ya,f-T/2,s2,yb,f+T/2,M.wall,par):bx(f-T/2,ya,s1,f+T/2,yb,s2,M.wall,par);};
+  const L=(ops||[]).map(o=>Object.assign({},o,{a:o.c-o.w/2,b:o.c+o.w/2})).sort((p,q)=>p.a-q.a);
+  let cur=a1;
+  for(const o of L){
+    seg(cur,o.a,y0,y0+h);
+    const s=o.d?0:(o.s??.9),oh=o.d?(o.h??2.4):(o.h??1.5),top=y0+s+oh;
+    seg(o.a,o.b,y0,y0+s);seg(o.a,o.b,top,y0+h);
+    if(!o.d||o.g){frame(axis,f,o.a,o.b,y0+s,top,par);
+      axis==='x'?bx(o.a,y0+s,f-.015,o.b,top,f+.015,M.glass,par,false):bx(f-.015,y0+s,o.a,f+.015,top,o.b,M.glass,par,false);}
+    if(o.main){axis==='x'?bx(o.a,y0,f-.04,o.b,top,f+.04,M.teak,par):bx(f-.04,y0,o.a+.05,f+.04,top,o.b-.05,M.teak,par);}
+    if(out&&(o.ch??!o.d)){const z1=f+out*T/2,z2=f+out*(T/2+.75),y=top+.18;
+      axis==='x'?bx(o.a-.3,y,z1,o.b+.3,y+.09,z2,M.slab,par):bx(z1,y,o.a-.3,z2,y+.09,o.b+.3,M.slab,par);}
+    cur=o.b;}
+  seg(cur,a2,y0,y0+h);
+}
+
+/* ---------- site ---------- */
+const gr=mesh(new THREE.PlaneGeometry(160,160),M.grass,G.site,false);gr.rotation.x=-Math.PI/2;
+bx(18.4,-.02,-80,30,.01,80,M.road,G.site,false);
+uvWorld(bx(12.4,0,-2,18.2,.03,2,M.pave,G.site,false),1.5).material=M.stone;
+[[-14,-13,18,-12.77],[-14,12.77,18,13]].forEach(w=>bx(w[0],0,w[1],w[2],1.5,w[3],M.wall,G.site));
+bx(-14,0,-13,-13.77,1.5,13,M.wall,G.site);
+bx(17.77,0,-13,18,1.5,-2.6,M.wall,G.site);bx(17.77,0,2.6,18,1.5,13,M.wall,G.site);
+[-2.6,2.6].forEach(z=>{bx(17.6,0,z-.3,18.2,2.1,z+.3,M.brick,G.site);bx(17.5,2.1,z-.38,18.3,2.22,z+.38,M.slab,G.site);});
+// path stones round the house
+uvWorld(bx(-10.6,0,-9.6,12.4,.03,-8.6,M.pave,G.site,false),1.5).material=M.stone;
+uvWorld(bx(-10.6,0,8.6,12.4,.03,9.6,M.pave,G.site,false),1.5).material=M.stone;
+
+function treeRound(x,z,s,par){par=par||G.site;cyl(.22*s,.3*s,2.2*s,x,0,z,M.bark,par,8);
+  const pts=[[0,3.4,0,1.9],[1.2,3.1,.4,1.4],[-1.1,3.2,-.3,1.5],[.3,3.3,-1.2,1.4],[-.3,3.0,1.2,1.4],[0,4.4,.1,1.3]];
+  pts.forEach((p,i)=>{const m=mesh(new THREE.IcosahedronGeometry(p[3]*s,1),i%2?M.leaf:M.leaf2,par);m.position.set(x+p[0]*s,p[1]*s,z+p[2]*s);});}
+function palm(x,z,h,lean,rot){const par=G.site;
+  const pts=[0,.25,.5,.75,1].map(t=>new THREE.Vector3(x+Math.sin(rot)*lean*t*t,h*t,z+Math.cos(rot)*lean*t*t));
+  const c=new THREE.CatmullRomCurve3(pts);mesh(new THREE.TubeGeometry(c,16,.17,8),M.bark,par);
+  const top=pts[4];
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2+rot;const g=new THREE.PlaneGeometry(3.4,.55,6,1);g.rotateX(-Math.PI/2);g.translate(1.7,0,0);
+    const p=g.attributes.position;for(let k=0;k<p.count;k++){const u=p.getX(k);p.setY(k,.35*u-.17*u*u);}g.computeVertexNormals();
+    const m=mesh(g,M.palm,par);m.position.copy(top);m.rotation.y=a;}
+  const nut=mesh(new THREE.SphereGeometry(.35,8,6),M.bark,par);nut.position.copy(top).add(new THREE.Vector3(0,-.25,0));}
+treeRound(-11.3,-10.3,1);treeRound(14.2,10.2,.95);
+palm(15.4,-9.6,8.5,1.2,.8);palm(-11.8,10.2,7.8,1.4,-2.2);palm(11.2,-11.2,7.2,.9,2.4);
+// shrubs along the compound wall
+for(let i=0;i<14;i++){const x=-12+i*2.1;[-12.2,12.2].forEach(z=>{if(Math.abs(x-14.2)<2&&z>0)return;const m=mesh(new THREE.IcosahedronGeometry(.55+(i%3)*.12,0),M.bush,G.site);m.position.set(x,.45,z);});}
+
+/* ---------- plinth & floors ---------- */
+const Y0=.45,H=3.3,Y1=Y0+H,S1=Y1+.2,H2=3.2,Y2=S1+H2;
+[[-9,-8,9,-3],[-9,3,9,8],[-9,-3,-3,3],[3,-3,9,3]].forEach(p=>bx(p[0],0,p[1],p[2],Y0,p[3],plinthMats));
+bx(-9.9,0,-8,-9,Y0,8,M.plinth); // jaali strip
+bx(9,0,-3.3,11.7,Y0,3.3,plinthMats); // front sit-out
+for(let i=0;i<3;i++)bx(11.7+i*.32,0,-1.4,12.6,Y0-.15*(i),1.4,M.plinth);
+uvWorld(bx(-3,0,-3,3,.3,3,M.stone),1.2);
+// steps into courtyard
+[[-3,-3,3,-2.7],[-3,2.7,3,3],[-3,-3,-2.7,3],[2.7,-3,3,3]].forEach(p=>bx(p[0],.3,p[1],p[2],.375,p[3],M.plinth));
+const FM={kota:M.kota,wood:M.wood,tile:M.floorTile,marble:M.marble};
+ROOMS.forEach(r=>{const y=r[5]?S1:Y0;const m=bx(r[1],y,r[2],r[3],y+.012,r[4],FM[r[6]],r[5]?G.top:G.gf,false);uvWorld(m,r[6]==='wood'?1.2:1.6);});
+uvWorld(bx(-4.5,Y0,-4.5,4.5,Y0+.01,-3,M.kota,G.gf,false),1.6);uvWorld(bx(-4.5,Y0,3,4.5,Y0+.01,4.5,M.kota,G.gf,false),1.6);
+uvWorld(bx(-4.5,Y0,-3,-3,Y0+.01,3,M.kota,G.gf,false),1.6);uvWorld(bx(3,Y0,-3,4.5,Y0+.01,3,M.kota,G.gf,false),1.6);
+
+/* ---------- ground floor walls ---------- */
+wall('x',-8,-9,9,Y0,H,[{c:-6.7,w:1},{c:-2.2,w:1.6},{c:2.2,w:2},{c:6.7,w:1,s:1.2,h:1.2}],-1);
+wall('x',8,-9,9,Y0,H,[{c:-6.7,w:.8,s:1.6,h:.6},{c:-2.75,w:.7,s:1.6,h:.6},{c:1.75,w:2},{c:6.7,w:1.8}],1);
+wall('z',9,-8,8,Y0,H,[{c:-6.2,w:1},{c:-2.4,w:1.4},{c:0,w:1.4,d:1,main:1,h:2.5},{c:2.4,w:1.4},{c:6.2,w:1.5}],1);
+wall('z',-9,-8,8,Y0,H,[{c:-6.2,w:.8,s:1.4,h:1},{c:-1.5,w:.5,s:.6,h:2.4},{c:3.5,w:1.2},{c:7,w:.6,s:1.6,h:.6}],0);
+// courtyard-facing
+wall('x',-4.5,-4.5,4.5,Y0,H,[{c:-2.2,w:1.8,s:.9,h:1.5},{c:2.25,w:2.4,d:1}]);
+wall('x',4.5,-4.5,4.5,Y0,H,[{c:-2.75,w:.8,d:1},{c:.6,w:1.4},{c:3,w:1,d:1}]);
+wall('z',4.5,-4.5,4.5,Y0,H,[{c:0,w:3.2,d:1,g:1,h:2.6}]);
+wall('z',-4.5,-4.5,4.5,Y0,H,[{c:-2.2,w:1.3,d:1},{c:3,w:1,d:1}]);
+// partitions
+wall('x',-4.5,4.5,9,Y0,H,[{c:5.6,w:.9,d:1}]);
+wall('x',4.5,4.5,9,Y0,H,[{c:5.6,w:.9,d:1}]);
+wall('z',4.5,-8,-4.5,Y0,H);wall('z',4.5,4.5,8,Y0,H);
+wall('z',0,-8,-4.5,Y0,H,[{c:-6.3,w:1.2,d:1}]);
+wall('z',-4.5,-8,-4.5,Y0,H,[{c:-6.3,w:.9,d:1}]);
+wall('z',-4.5,4.5,8,Y0,H);wall('z',-1,4.5,8,Y0,H);
+wall('x',-4.5,-9,-4.5,Y0,H,[{c:-6.7,w:.9,d:1}]);
+wall('x',1,-9,-4.5,Y0,H);
+wall('x',6,-9,-4.5,Y0,H,[{c:-5.3,w:.8,d:1}]);
+
+/* ---------- courtyard: columns, tree, swing ---------- */
+const colPos=[];[-3,-1,1,3].forEach(a=>{[-3,3].forEach(b=>{colPos.push([a,b]);if(Math.abs(a)!==3)colPos.push([b,a]);});});
+colPos.forEach(([x,z])=>{bx(x-.2,Y0,z-.2,x+.2,Y0+.35,z+.2,M.plinth);cyl(.12,.14,2.55,x,Y0+.35,z,M.teak,G.gf,12);bx(x-.25,Y0+2.9,z-.25,x+.25,Y0+3.0,z+.25,M.teak);});
+[[-3.15,-3.15,3.15,-2.85],[-3.15,2.85,3.15,3.15],[-3.15,-3.15,-2.85,3.15],[2.85,-3.15,3.15,3.15]].forEach(p=>bx(p[0],Y0+3.0,p[1],p[2],Y0+3.18,p[3],M.teak));
+// chabutra
+cyl(1.35,1.4,.32,0,.3,0,M.stone,G.site,28);cyl(1.05,1.05,.18,0,.62,0,M.brick,G.site,28);
+{const g=G.site;
+ const tr=cyl(.17,.27,3.1,0,.8,0,M.bark,g,10);tr.rotation.z=.04;
+ [[.9,.5,.3],[-.8,.6,-.4],[.2,.6,-.9],[-.3,.5,.9]].forEach(b=>{const m=cyl(.06,.11,2,0,0,0,M.bark,g,6);m.geometry.translate(0,0,0);m.position.set(b[0]*.9,3.9,b[2]*.9);m.lookAt(b[0]*2.2,5.3,b[2]*2.2);m.rotateX(Math.PI/2);});
+ const C=[[0,5.3,0,1.6],[1.4,4.9,.5,1.25],[-1.4,5.0,-.4,1.3],[.4,5.1,-1.5,1.2],[-.4,4.9,1.5,1.2],[1.1,5.9,-.9,1.0],[-1.0,6.0,.9,1.0],[0,6.4,0,1.1],[1.9,4.5,-.9,.9],[-1.9,4.5,1,.9],[.9,4.4,1.7,.9],[-1.2,4.4,-1.6,.9]];
+ C.forEach((c,i)=>{const m=mesh(new THREE.IcosahedronGeometry(c[3],1),i%3?M.leaf2:M.leaf,g);m.position.set(c[0],c[1],c[2]);m.scale.y=.78;});}
+// tulsi and pots
+bx(-2.45,.3,1.85,-1.85,1.1,2.45,M.wall);bx(-2.5,1.1,1.8,-1.8,1.18,2.5,M.brick);{const m=mesh(new THREE.IcosahedronGeometry(.32,0),M.bush);m.position.set(-2.15,1.45,2.15);}
+[[2.2,-2.2],[-2.2,-2.2],[2.2,2.2]].forEach(([x,z])=>{cyl(.22,.16,.4,x,.3,z,M.brick);const m=mesh(new THREE.IcosahedronGeometry(.35,0),M.bush);m.position.set(x,.95,z);});
+// urli (water bowl)
+cyl(.45,.3,.22,1.9,.3,0,M.brick,G.gf,20);cyl(.4,.4,.02,1.9,.5,0,M.water,G.gf,20);
+// jhoola swing on south verandah
+bx(-.75,Y0+.5,3.48,.75,Y0+.56,4.02,M.teak);
+[[-.7,3.52],[.7,3.52],[-.7,3.98],[.7,3.98]].forEach(([x,z])=>cyl(.012,.012,2.6,x,Y0+.56,z,M.steel,G.gf,4));
+
+/* ---------- interiors (simple furniture) ---------- */
+function bed(x1,z1,x2,z2,y,par){bx(x1,y,z1,x2,y+.35,z2,M.teak,par);bx(x1+.05,y+.35,z1+.05,x2-.05,y+.55,z2-.05,M.cloth,par);}
+bed(4.65,5.35,6.65,7.15,Y0);bed(-.9,5.35,1.1,7.15,Y0);bed(-8.85,2.6,-6.85,4.4,Y0);bed(-8.85,4.2,-6.85,6.0,S1,G.top);
+bx(-8.85,Y0,2.5,-8.7,Y0+1.2,4.5,M.teak);bx(4.65,Y0,5.25,4.8,Y0+1.2,7.25,M.teak);bx(-.9,Y0,5.25,-.75,Y0+1.2,7.25,M.teak);
+// living
+bx(6.2,Y0,-3.9,8.6,Y0+.45,-3.1,M.cush);bx(6.2,Y0+.45,-4.2,8.6,Y0+.9,-3.9,M.cush);
+bx(6.2,Y0,3.1,8.6,Y0+.45,3.9,M.cush);bx(6.2,Y0+.45,3.9,8.6,Y0+.9,4.2,M.cush);
+bx(6.6,Y0,-1.3,8.2,Y0+.01,1.3,M.brick,G.gf,false);bx(6.9,Y0,-.6,7.9,Y0+.42,.6,M.teak);
+// thinnai benches on front sit-out
+bx(9.15,Y0,-2.9,9.65,Y0+.45,-.85,M.plinth);bx(9.15,Y0,.85,9.65,Y0+.45,2.9,M.plinth);
+// dining & kitchen
+bx(1.3,Y0+.72,-6.75,3.3,Y0+.78,-5.75,M.teak);[[1.4,-6.65],[3.2,-6.65],[1.4,-5.85],[3.2,-5.85]].forEach(([x,z])=>bx(x-.04,Y0,z-.04,x+.04,Y0+.72,z+.04,M.teak));
+[1.6,2.3,3.0].forEach(x=>{bx(x-.2,Y0,-7.25,x+.2,Y0+.45,-6.85,M.teak);bx(x-.2,Y0,-5.65,x+.2,Y0+.45,-5.25,M.teak);});
+bx(-4.35,Y0,-7.85,-.15,Y0+.9,-7.25,M.slab);bx(-4.35,Y0,-7.25,-3.75,Y0+.9,-5,M.slab);
+// pooja
+bx(7.9,Y0,-7.85,8.85,Y0+1.6,-6.6,M.marble);bx(8.0,Y0+1.6,-7.75,8.75,Y0+2.2,-6.7,M.brick);
+// study desk
+bx(-8.8,S1,-7.85,-6.0,S1+.75,-7.25,M.teak,G.top);
+// stairs: two flights
+{const r=(S1-Y0)/22,t=.28;for(let i=0;i<11;i++){bx(-8.85,Y0,-4.2+i*t,-7.65,Y0+(i+1)*r,-4.2+(i+1)*t,M.kota);}
+ bx(-8.85,Y0,-1.12,-5.75,Y0+11*r,.1,M.kota);
+ for(let i=0;i<11;i++){bx(-6.95,Y0,-1.12-(i+1)*t,-5.75,Y0+(12+i)*r,-1.12-i*t,M.kota);}
+ bx(-7.65,Y0,-4.2,-6.95,Y0+3.0,-1.12,M.wall);}
+
+/* ---------- roofs (top group) ---------- */
+const P=(x,y,z)=>new THREE.Vector3(x,y,z);
+const yo=S1,yi=Y0+2.6;
+[[1,0],[0,1],[-1,0],[0,-1]].forEach(([sx,sz])=>{
+  // build north side then rotate by direction
+  const pts=[[-4.6,-4.6,yo],[4.6,-4.6,yo],[2.55,-2.55,yi],[-2.55,-2.55,yi]].map(([x,z,y])=>{let X=x,Z=z;
+    if(sz===1){X=-x;Z=-z;}else if(sx===1){X=-z;Z=x;}else if(sx===-1){X=z;Z=-x;}return P(X,y,Z);});
+  quad(pts[0],pts[1],pts[2],pts[3],M.tile,G.top);
+  const a=pts[2],b=pts[3];bx(Math.min(a.x,b.x)-.04,yi-.18,Math.min(a.z,b.z)-.04,Math.max(a.x,b.x)+.04,yi,Math.max(a.z,b.z)+.04,M.teak,G.top);
+});
+// ridge/hip lines
+[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>{const a=P(sx*4.6,yo+.02,sz*4.6),b=P(sx*2.55,yi+.02,sz*2.55);const L=a.distanceTo(b);
+  const m=mesh(new THREE.CylinderGeometry(.06,.06,L,6),M.brick,G.top);m.position.copy(a).add(b).multiplyScalar(.5);m.lookAt(b);m.rotateX(Math.PI/2);});
+// flat slabs (GF roof / terrace floor)
+[[-9.6,-8.6,9.6,-4.5],[-9.6,4.5,9.6,8.6],[4.5,-4.5,9.6,4.5],[-9.6,-4.5,-4.5,4.5]].forEach(s=>bx(s[0],Y1,s[1],s[2],S1,s[3],M.slab,G.top));
+// parapets & curbs
+[[-4.5,-8.6,9.6,-8.45],[-4.5,8.45,9.6,8.6],[9.45,-8.6,9.6,8.6]].forEach(p=>bx(p[0],S1,p[1],p[2],S1+.9,p[3],M.wall,G.top));
+[[-4.6,-4.75,4.6,-4.6],[-4.6,4.6,4.6,4.75],[4.6,-4.75,4.75,4.75]].forEach(p=>bx(p[0],S1,p[1],p[2],S1+.45,p[3],M.wall,G.top));
+// pergola on north terrace
+{[[.6,-5.2],[4,-5.2],[.6,-8.1],[4,-8.1]].forEach(([x,z])=>bx(x-.08,S1,z-.08,x+.08,S1+2.5,z+.08,M.teak,G.top));
+ [-5.2,-8.1].forEach(z=>bx(.3,S1+2.5,z-.08,4.3,S1+2.7,z+.08,M.teak,G.top));
+ for(let x=.5;x<=4.1;x+=.4)bx(x-.04,S1+2.7,-8.4,x+.04,S1+2.84,-4.9,M.teak,G.top);
+ bx(1.4,S1,-7.4,3.2,S1+.42,-6.9,M.teak,G.top);[[1.6,3.0]].forEach(()=>{});
+ [[6.5,-6.5],[8.3,6.8],[7.5,0]].forEach(([x,z])=>{cyl(.25,.18,.45,x,S1,z,M.brick,G.top);const m=mesh(new THREE.IcosahedronGeometry(.4,0),M.bush,G.top);m.position.set(x,S1+.8,z);});}
+// front sit-out roof
+quad(P(9.1,yo,-3.5),P(9.1,yo,3.5),P(12.0,Y0+2.75,3.5),P(12.0,Y0+2.75,-3.5),M.tile,G.top);
+[-3.0,3.0].forEach(z=>{bx(11.35,Y0,z-.2,11.75,Y0+.35,z+.2,M.plinth,G.top);cyl(.12,.14,2.1,11.55,Y0+.35,z,M.teak,G.top,12);});
+bx(11.4,Y0+2.45,-3.5,11.7,Y0+2.65,3.5,M.teak,G.top);
+
+/* ---------- first floor ---------- */
+const g2=G.top;
+wall('z',-9,-8,8,S1,H2,[{c:-6.2,w:1,s:1.1,h:1.2},{c:-2.2,w:.7,s:1.1,h:1.2},{c:1.25,w:.7,s:1.6,h:.6},{c:5,w:1.4,s:1.0,h:1.4}],0,g2);
+wall('z',-4.5,-8,8,S1,H2,[{c:-7.3,w:1},{c:-5.6,w:1.2,d:1,g:1,ch:true},{c:-2.2,w:1.6},{c:3.4,w:1.2},{c:6.2,w:2.2,d:1,g:1,ch:true}],1,g2);
+wall('x',-8,-9,-4.5,S1,H2,[{c:-6.75,w:2.2,s:.8,h:1.6}],-1,g2);
+wall('x',8,-9,-4.5,S1,H2,[{c:-6.75,w:1.8}],1,g2);
+wall('x',-4.5,-9,-4.5,S1,H2,[{c:-5.4,w:.9,d:1}],0,g2);
+wall('x',0,-9,-4.5,S1,H2,[{c:-5.5,w:1,d:1}],0,g2);
+wall('x',2.5,-9,-4.5,S1,H2,[{c:-5.5,w:1.2,d:1}],0,g2);wall('z',-6.5,0,2.5,S1,H2,[{c:1.25,w:.8,d:1}],0,g2);
+bx(-9.75,Y2,-8.75,-3.75,Y2+.2,8.75,M.slab,g2);
+bx(-9.75,Y2+.2,-8.75,-3.75,Y2+.6,-8.6,M.wall,g2);bx(-9.75,Y2+.2,8.6,-3.75,Y2+.6,8.75,M.wall,g2);
+// solar panels facing south
+[-6.6,-3.4,-.2,3.0,6.2].forEach(z=>{const m=bx(-9.3,0,0,-4.3,.05,1.7,M.solar,g2);m.position.set(-6.8,Y2+.75,z);m.rotation.x=THREE.MathUtils.degToRad(20);
+  bx(-9.2,Y2+.2,z+.6,-9.1,Y2+.55,z+.7,M.steel,g2);bx(-4.5,Y2+.2,z+.6,-4.4,Y2+.55,z+.7,M.steel,g2);});
+// water tank
+cyl(.7,.7,1.1,-5.0,Y2+.2,-7.6,M.wall,g2,16);
+// west jaali double skin (both floors)
+{const m=mesh(new THREE.PlaneGeometry(16.4,Y2-Y0),M.jaali,G.gf);m.rotation.y=Math.PI/2;m.position.set(-9.78,(Y0+Y2)/2,0);
+ const u=m.geometry.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*16.4/.6,u.getY(i)*(Y2-Y0)/.6);
+ [-8.2,8.2].forEach(z=>bx(-9.9,Y0,z-.1,-9.66,Y2,z+.1,M.brick));
+ // lower jaali part stays with gf; upper portion hidden with roofs via clip: keep simple, reparent whole screen to top group for plan view
+ G.top.add(m);
+ bx(-9.9,Y2,-8.75,-9.6,Y2+.2,8.75,M.slab,G.top);}
+
+/* ---------- lights & sun ---------- */
+const hemi=new THREE.HemisphereLight(0xdfeefa,0x8a7a5a,.45);S.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1d8,1.4);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:120});
+sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;S.add(sun);S.add(sun.target);
+const LAT=THREE.MathUtils.degToRad(22);
+const st={decl:23.44,hour:10.5,roofs:true,labels:true};
+const skyDay=new THREE.Color('#bcd9ec'),skyLow=new THREE.Color('#f2c79a');
+function setSun(){const d=THREE.MathUtils.degToRad(st.decl),Hh=THREE.MathUtils.degToRad((st.hour-12)*15);
+  const sa=Math.sin(LAT)*Math.sin(d)+Math.cos(LAT)*Math.cos(d)*Math.cos(Hh);const alt=Math.asin(sa);
+  const A=Math.atan2(Math.sin(Hh),Math.cos(Hh)*Math.sin(LAT)-Math.tan(d)*Math.cos(LAT));
+  const ca=Math.cos(alt);const v=new THREE.Vector3(-Math.sin(A)*ca,Math.max(sa,.02),Math.cos(A)*ca).normalize();
+  sun.position.copy(v.multiplyScalar(60));
+  const k=Math.max(0,Math.min(1,sa/.35));sun.intensity=.25+1.15*k;sun.color.setHSL(.09,.9,.6+.33*k);
+  const sky=skyLow.clone().lerp(skyDay,k);S.background=sky;S.fog=new THREE.Fog(sky,70,180);hemi.intensity=.32+.18*k;
+  const h=Math.floor(st.hour),m=Math.round((st.hour-h)*60);$('#hv').textContent=`${h}:${String(m).padStart(2,'0')}`;}
+
+/* ---------- labels ---------- */
+const LB=[];
+function label(t,x,y,z,grp,key){const e=document.createElement('div');e.className='lb'+(key?' k':'');e.textContent=t;view.appendChild(e);LB.push({e,p:new THREE.Vector3(x,y,z),grp,key});}
+ROOMS.forEach(r=>r[7]!==0&&label(r[7]||r[0],(r[1]+r[3])/2,(r[5]?S1:Y0)+1.1,(r[2]+r[4])/2,r[5]?'ff':'gf'));
+label('Courtyard (aangan) + neem tree',0,2.2,1.6,'all',1);
+label('Verandah',3.75,Y0+1.2,-3.75,'gf');
+label('Sit-out with thinnai',11,Y0+1.3,2.2,'all',1);
+label('Roof terrace + pergola',2.3,S1+1.4,-6.6,'ff');
+label('Solar panels',-6.8,Y2+1.6,4.6,'ff');
+label('Brick jaali screen',-10.2,2.4,-4.5,'ff',1);
+label('Gate',18.1,2.8,0,'all',1);
+label('N ↑',0,.2,-11.6,'all',1);
+const v3=new THREE.Vector3(),rc=new THREE.Raycaster(),dir=new THREE.Vector3();let fr=0;
+const see=new Set([M.glass,M.jaali,M.leaf,M.leaf2,M.palm]);
+function placeLabels(w,h){const chk=fr++%8===0;for(const L of LB){const on=st.labels&&(st.min?L.key:L.grp==='all'||(L.grp==='gf'&&!st.roofs)||(L.grp==='ff'&&st.roofs));
+  if(!on){L.e.style.display='none';continue;}v3.copy(L.p).project(cam);
+  if(v3.z>1||Math.abs(v3.x)>1.05||Math.abs(v3.y)>1.05){L.e.style.display='none';continue;}
+  if(L.key&&chk){const d=cam.position.distanceTo(L.p);dir.subVectors(L.p,cam.position).normalize();rc.set(cam.position,dir);rc.far=d-.3;
+    L.hid=rc.intersectObjects(S.children,true).some(x=>x.object.isMesh&&x.object.parent.visible&&!see.has(x.object.material));}
+  if(L.key&&L.hid){L.e.style.display='none';continue;}
+  L.e.style.display='block';L.e.style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-50%)`;}}
+
+/* ---------- views ---------- */
+const VIEWS={aerial:[[27,21,29],[0,2,0]],court:[[5.6,6.4,6.2],[-.6,1.4,-.8]],front:[[21.5,3.4,10],[8,2.8,-.5]],west:[[-27,9,-15],[-7,3.6,0]],plan:[[0,46,.01],[0,0,0]]};
+let tw=null;
+function go(v,instant){const [p,t]=VIEWS[v];document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  st.min=v==='court'||v==='front'||v==='west';
+  if(v==='plan')setRoofs(false);else if(v==='court'||v==='aerial'||v==='front'||v==='west')setRoofs(true);
+  const to={p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)};
+  if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){cam.position.copy(to.p);ctl.target.copy(to.t);tw=null;return;}
+  tw={fp:cam.position.clone(),ft:ctl.target.clone(),to,s:performance.now()};}
+function setRoofs(on){st.roofs=on;G.top.visible=on;$('#roofs').setAttribute('aria-pressed',on);}
+document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+$('#roofs').addEventListener('click',()=>setRoofs(!st.roofs));
+$('#labels').addEventListener('click',()=>{st.labels=!st.labels;$('#labels').setAttribute('aria-pressed',st.labels);});
+document.querySelectorAll('#seasons button').forEach(b=>b.addEventListener('click',()=>{st.decl=+b.dataset.s;document.querySelectorAll('#seasons button').forEach(x=>x.setAttribute('aria-pressed',x===b));setSun();}));
+$('#hour').addEventListener('input',e=>{st.hour=+e.target.value;setSun();});
+
+/* ---------- loop ---------- */
+let W=0,Hh=0;
+function size(){const w=view.clientWidth,h=view.clientHeight;if(w===W&&h===Hh)return;W=w;Hh=h;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<600?55:40;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(view);
+function loop(now){requestAnimationFrame(loop);size();
+  if(tw){const k=Math.min(1,(now-tw.s)/1100),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;cam.position.lerpVectors(tw.fp,tw.to.p,e);ctl.target.lerpVectors(tw.ft,tw.to.t,e);if(k>=1)tw=null;}
+  ctl.update();R.render(S,cam);placeLabels(W,Hh);}
+setSun();go('aerial',true);size();$('#load').remove();requestAnimationFrame(loop);
+window.__setView=(v)=>go(v,true);
+}
+}
+</script>
+</body>
+</html>
