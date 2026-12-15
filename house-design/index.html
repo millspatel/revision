@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aangan courtyard house</title>
-<meta name="claude:search" content="An interactive 3D model of a modern Indian courtyard house built around an open-to-sky aangan with a neem tree on a raised platform. Orbit, zoom, switch views, lift the roofs to see the floor plan, and move the sun through summer and winter to see how the overhangs, jaali screen and courtyard shade the home. A Japanese-style koi pond with a waterfall and stone lantern sits in the front garden, the floors are polished red oxide, and the pooja room holds a small marble mandir. The roof terraces carry planters, a lawn and a kitchen garden, and the main hall has a sofa lounge and a traditional baithak. Includes climate design notes and a room area schedule, like an architect's concept presentation.">
+<meta name="claude:search" content="An interactive 3D model of a modern Indian courtyard house built around an open-to-sky aangan with a neem tree on a raised platform. Orbit, zoom, switch views, lift the roofs to see the floor plan, and move the sun through summer and winter to see how the overhangs, jaali screen and courtyard shade the home. A Japanese-style koi pond with a waterfall and stone lantern sits in the front garden, the floors are polished red oxide, and the pooja room holds a small marble mandir. The roof terraces carry planters, a lawn and a kitchen garden, and the main hall has a sofa lounge and a traditional baithak. The upper floor has exposed brick walls, a jharokha bay window and a floating parasol roof with solar panels. Includes climate design notes and a room area schedule, like an architect's concept presentation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;700&display=swap" rel="stylesheet">
@@ -76,6 +76,7 @@ small{color:var(--mute);font-size:13.5px}
     <button data-v="front" aria-pressed="false">Entrance</button>
     <button data-v="west" aria-pressed="false">West jaali</button>
     <button data-v="pond" aria-pressed="false">Koi pond</button>
+    <button data-v="upper" aria-pressed="false">Upper floor</button>
     <button data-v="hall" aria-pressed="false">Main hall</button>
     <button data-v="mandir" aria-pressed="false">Mandir</button>
     <button data-v="plan" aria-pressed="false">Floor plan</button>
@@ -141,6 +142,7 @@ const FEAT=[
  ['Koi pond in the north-east garden','A Japanese-style pond with rocks, a small waterfall, a stone lantern, lilies and a teak viewing deck. In the north-east it gets gentle morning sun, and the house shades it from the harsh afternoon sun. That matters because koi suffer once the water passes about 30°C. It is in view from the sit-out and the living room, away from the courtyard tree, and the north-east is also where Vastu places water.','Japanese garden, Vastu'],
  ['Planted roof terraces','Brick planters with bougainvillea, grasses and shrubs line the parapets. Potted champa trees stand at the terrace corners, a creeper covers the pergola, a grass patch with two loungers sits on the east terrace, and raised herb and tomato beds catch the sun on the south terrace. Soil and leaves shade the slab, so less heat reaches the rooms below.','Roof garden'],
  ['A main hall with two ways to sit','The 4.5 × 9 m hall has two seating areas, with a clear walk between them from the front door to the courtyard. The north half is a sofa lounge on a dhurrie rug: an indigo sofa, two cane armchairs, a carved teak table with a brass urli, lamps and a Pichwai painting. The south half is a baithak: a low teak takht with a gaddi and bolsters, a chowki, floor poufs, a jharokha frame and brass lanterns. Two ceiling fans keep the air moving.','Baithak, jharokha, Pichwai'],
+ ['An upper floor built for heat and dust','The upper floor has the most exposed walls and roof, so it gets the strongest protection. A floating parasol roof on slim columns shades the main slab completely, and air moves through the 1 m gap, so the top rooms don’t bake in the afternoon. It overhangs 1.2–1.5 m on every side, carries the solar panels and keeps the west jaali in shade. The walls are exposed rat-trap bond brick, whose hollow cavity insulates and uses about a fifth fewer bricks. The south bay window is a jharokha with its own curved bangla roof. Teak fins on the east windows cut low sun, glare and blown dust.','Laurie Baker brickwork, Chandigarh parasol, jharokha'],
  ['Roof terraces and solar','Flat roofs become terraces for winter evenings and sleeping out; a pergola shades the north terrace. Panels on the upper roof face south at about 20°.','Modern addition'],
 ];
 const RISK=[
@@ -150,6 +152,7 @@ const RISK=[
  ['Your climate may differ','This is tuned for composite climates (Delhi, Lucknow, Nagpur). In hot-dry Rajasthan, use smaller openings and thicker walls. In warm-humid Kerala or Mumbai, use more openings and steeper roofs. In the hills, the courtyard should collect sun rather than shade.'],
  ['Get it checked by professionals','This is a concept model. The sizes are plausible, but a licensed architect and structural engineer need to fit it to your plot, the local by-laws (setbacks, coverage, FAR) and your soil before it can be built.'],
  ['Red oxide needs a skilled mason','Red oxide is cheaper than marble or granite, but good layers are now hard to find. A poorly laid floor shows hairline cracks and patchy colour, and the red slowly wears in heavy-traffic paths. It needs mopping without harsh cleaners, and a coat of wax or a sealer every year or two to keep its shine.'],
+ ['The parasol roof must be engineered','A raised roof with an open gap catches the wind like a sail. It has to be anchored for your area’s wind and cyclone loads. Plan a safe ladder or stair to it, because in dusty months panels that aren’t washed lose about a tenth or more of their output.'],
  ['A roof garden is weight and water on your slab','Wet soil weighs about 1,800 kg per m³, so the slab and parapets must be designed for the planters from the start, not added later. You also need proper waterproofing, a root barrier, drainage cells and outlets that don’t clog. Otherwise a roof garden is the most common cause of leaks in the rooms below. Keep big planters over beams and walls, and use lightweight potting mix.'],
  ['A koi pond is a running cost','Koi need water at least 1 m deep, a pump and filter running all the time (about 100–200 W), a weekly partial water change and shade over 40–60% of the surface in May and June. Fit a grille just under the surface if small children visit. Japanese maple will not survive the plains, so the red tree here stands in for a cordyline or red bougainvillea.'],
  ['Leaf litter and upkeep','A tree over tiled roofs drops leaves into the valleys and gutters. Budget for cleaning before every monsoon.'],
@@ -246,13 +249,13 @@ function quad(a,b,c,d,mat,par){// a,b outer edge, c,d inner; uv in metres
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
   return mesh(g,mat,par);}
 
-const T=0.23;
+const T=0.23;let wallMat=null;
 function frame(axis,f,a,b,y1,y2,par){const k=.07,d=.16;
   const F=(s1,s2,ya,yb)=>axis==='x'?bx(s1,ya,f-d/2,s2,yb,f+d/2,M.teak,par):bx(f-d/2,ya,s1,f+d/2,yb,s2,M.teak,par);
   F(a,a+k,y1,y2);F(b-k,b,y1,y2);F(a,b,y2-k,y2);F(a,b,y1,y1+k);}
 function wall(axis,f,a1,a2,y0,h,ops,out,par){
   par=par||G.gf;
-  const seg=(s1,s2,ya,yb)=>{if(s2-s1<.01||yb-ya<.01)return;axis==='x'?bx(s1,ya,f-T/2,s2,yb,f+T/2,M.wall,par):bx(f-T/2,ya,s1,f+T/2,yb,s2,M.wall,par);};
+  const wm=wallMat;const seg=(s1,s2,ya,yb)=>{if(s2-s1<.01||yb-ya<.01)return;const m=axis==='x'?bx(s1,ya,f-T/2,s2,yb,f+T/2,wm||M.wall,par):bx(f-T/2,ya,s1,f+T/2,yb,s2,wm||M.wall,par);if(wm)uvWorld(m,1);};
   const L=(ops||[]).map(o=>Object.assign({},o,{a:o.c-o.w/2,b:o.c+o.w/2})).sort((p,q)=>p.a-q.a);
   let cur=a1;
   for(const o of L){
@@ -550,22 +553,45 @@ quad(P(9.1,yo,-3.5),P(9.1,yo,3.5),P(12.0,Y0+2.75,3.5),P(12.0,Y0+2.75,-3.5),M.til
 [-3.0,3.0].forEach(z=>{bx(11.35,Y0,z-.2,11.75,Y0+.35,z+.2,M.plinth,G.top);cyl(.12,.14,2.1,11.55,Y0+.35,z,M.teak,G.top,12);});
 bx(11.4,Y0+2.45,-3.5,11.7,Y0+2.65,3.5,M.teak,G.top);
 
-/* ---------- first floor ---------- */
+/* ---------- first floor: exposed rat-trap brick, parasol roof, jharokha ---------- */
 const g2=G.top;
+M.brickT=std('#ffffff',{map:tex(256,(x,s)=>{x.fillStyle='#dcc9ad';x.fillRect(0,0,s,s);const rows=13,rh=s/rows,bw=s/4;
+  for(let r=0;r<rows;r++)for(let i=-1;i<5;i++){x.fillStyle=['#b4552f','#a84d2a','#bd6137','#9f4626'][(r*3+i+8)%4];x.fillRect(i*bw+(r%2)*bw/2+2,r*rh+2,bw-4,rh-3);}})});
+M.sand=std('#d8a874');M.charcoal=std('#3a3532');
+wallMat=M.brickT;
 wall('z',-9,-8,8,S1,H2,[{c:-6.2,w:1,s:1.1,h:1.2},{c:-2.2,w:.7,s:1.1,h:1.2},{c:1.25,w:.7,s:1.6,h:.6},{c:5,w:1.4,s:1.0,h:1.4}],0,g2);
 wall('z',-4.5,-8,8,S1,H2,[{c:-7.3,w:1},{c:-5.6,w:1.2,d:1,g:1,ch:true},{c:-2.2,w:1.6},{c:3.4,w:1.2},{c:6.2,w:2.2,d:1,g:1,ch:true}],1,g2);
 wall('x',-8,-9,-4.5,S1,H2,[{c:-6.75,w:2.2,s:.8,h:1.6}],-1,g2);
-wall('x',8,-9,-4.5,S1,H2,[{c:-6.75,w:1.8}],1,g2);
+wall('x',8,-9,-4.5,S1,H2,[{c:-6.75,w:1.8,s:.55,h:1.85,ch:false}],1,g2);
+wallMat=null;
 wall('x',-4.5,-9,-4.5,S1,H2,[{c:-5.4,w:.9,d:1}],0,g2);
 wall('x',0,-9,-4.5,S1,H2,[{c:-5.5,w:1,d:1}],0,g2);
 wall('x',2.5,-9,-4.5,S1,H2,[{c:-5.5,w:1.2,d:1}],0,g2);wall('z',-6.5,0,2.5,S1,H2,[{c:1.25,w:.8,d:1}],0,g2);
+// main roof slab with white reflective coating
 bx(-9.75,Y2,-8.75,-3.75,Y2+.2,8.75,M.slab,g2);
-bx(-9.75,Y2+.2,-8.75,-3.75,Y2+.6,-8.6,M.wall,g2);bx(-9.75,Y2+.2,8.6,-3.75,Y2+.6,8.75,M.wall,g2);
-// solar panels facing south
-[-6.6,-3.4,-.2,3.0,6.2].forEach(z=>{const m=bx(-9.3,0,0,-4.3,.05,1.7,M.solar,g2);m.position.set(-6.8,Y2+.75,z);m.rotation.x=THREE.MathUtils.degToRad(20);
-  bx(-9.2,Y2+.2,z+.6,-9.1,Y2+.55,z+.7,M.steel,g2);bx(-4.5,Y2+.2,z+.6,-4.4,Y2+.55,z+.7,M.steel,g2);});
-// water tank
-cyl(.7,.7,1.1,-5.0,Y2+.2,-7.6,M.wall,g2,16);
+// floating parasol roof on slim columns: the sun never reaches the main slab, and air flows through the gap
+{const Yc=Y2+1.3;
+ [-9.4,-4.1].forEach(x=>[-8.4,-4.2,0,4.2,8.4].forEach(z=>cyl(.07,.07,1.1,x,Y2+.2,z,M.charcoal,g2,8)));
+ bx(-10.7,Yc,-9.7,-3.0,Yc+.12,9.7,M.slab,g2);
+ [[-10.7,-9.7,-3.0,-9.64],[-10.7,9.64,-3.0,9.7],[-10.7,-9.7,-10.64,9.7],[-3.06,-9.7,-3.0,9.7]].forEach(p=>bx(p[0],Yc-.22,p[1],p[2],Yc+.14,p[3],M.teak,g2));
+ [-7.6,-4.6,-1.6,1.4,4.4,7.4].forEach(z=>{const m=bx(-10.2,0,0,-3.5,.05,1.7,M.solar,g2);m.position.set(-6.85,Yc+.6,z);m.rotation.x=THREE.MathUtils.degToRad(20);
+   bx(-10.1,Yc+.12,z+.55,-10.0,Yc+.45,z+.65,M.steel,g2);bx(-3.7,Yc+.12,z+.55,-3.6,Yc+.45,z+.65,M.steel,g2);});
+ cyl(.55,.55,.8,-5.0,Y2+.2,-7.6,M.wall,g2,16);}
+// jharokha bay window on the south face of the master bedroom
+{const x1=-7.8,x2=-5.7,zf=8.115,zo=8.8,y=S1;
+ [-7.7,-6.81,-5.92].forEach(x=>bx(x,y+.05,zf,x+.12,y+.4,zf+.35,M.sand,g2));
+ bx(x1,y+.4,zf,x2,y+.55,zo,M.sand,g2);
+ bx(x1,y+.55,zf,x1+.12,y+2.4,zo,M.sand,g2);bx(x2-.12,y+.55,zf,x2,y+2.4,zo,M.sand,g2);
+ [x1+.12,-7.1,-6.4,x2-.18].forEach(x=>bx(x,y+.55,zo-.08,x+.06,y+2.4,zo-.02,M.teak,g2));
+ bx(x1+.12,y+1.1,zo-.08,x2-.12,y+1.16,zo-.02,M.teak,g2);
+ bx(x1+.12,y+1.16,zo-.05,x2-.12,y+2.4,zo-.03,M.glass,g2,false);
+ {const j=mesh(new THREE.PlaneGeometry(x2-x1-.24,.55),M.jaali,g2,false);j.position.set((x1+x2)/2,y+.83,zo-.05);const u=j.geometry.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*3.2,u.getY(i)*.9);}
+ bx(x1-.15,y+2.4,zf,x2+.15,y+2.52,zo+.2,M.sand,g2);
+ const rg=new THREE.CylinderGeometry(.45,.45,x2-x1+.3,20,1,false,0,Math.PI);rg.rotateZ(Math.PI/2);
+ const rf=mesh(rg,M.tile,g2);rf.position.set((x1+x2)/2,y+2.52,(zf+zo+.2)/2);rf.scale.y=.75;
+ [x1-.05,(x1+x2)/2,x2+.05].forEach((x,i)=>{const k=mesh(new THREE.SphereGeometry(i===1?.09:.06,10,8),M.gold,g2);k.position.set(x,y+2.9-(i===1?0:.2),(zf+zo+.2)/2);});}
+// vertical teak fins in front of the east windows: cut low sun, glare and dust
+[[-3.0,-1.4],[2.8,4.0]].forEach(([a,b])=>{for(let z=a;z<=b+.01;z+=.2)bx(-4.37,S1+.3,z-.025,-4.18,S1+2.5,z+.025,M.teak,g2);});
 // west jaali double skin (both floors)
 {const m=mesh(new THREE.PlaneGeometry(16.4,Y2-Y0),M.jaali,G.gf);m.rotation.y=Math.PI/2;m.position.set(-9.78,(Y0+Y2)/2,0);
  const u=m.geometry.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*16.4/.6,u.getY(i)*(Y2-Y0)/.6);
@@ -603,7 +629,8 @@ label('Roof garden + lawn',6.9,S1+1.2,0,'ff');
 label('Kitchen garden',1.8,S1+1.2,6.2,'ff');
 label('Sofa lounge',6.85,Y0+1.5,-2.7,'gf',1);
 label('Baithak',6.9,Y0+1.4,3.0,'gf',1);
-label('Solar panels',-6.8,Y2+1.6,4.6,'ff');
+label('Parasol roof + solar',-6.8,Y2+2.6,4.6,'ff');
+label('Jharokha',-6.75,S1+3.3,9.2,'ff');
 label('Brick jaali screen',-10.2,2.4,-4.5,'ff',1);
 label('Gate',18.1,2.8,0,'all',1);
 label('Koi pond',14,1.1,-6.2,'all',1);
@@ -620,7 +647,7 @@ function placeLabels(w,h){const chk=fr++%8===0;for(const L of LB){const on=st.la
   L.e.style.display='block';L.e.style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-50%)`;}}
 
 /* ---------- views ---------- */
-const VIEWS={aerial:[[27,21,29],[0,2,0]],court:[[5.6,6.4,6.2],[-.6,1.4,-.8]],front:[[21.5,3.4,10],[8,2.8,-.5]],west:[[-27,9,-15],[-7,3.6,0]],pond:[[12.9,3.1,-.6],[14.2,.2,-6.6]],hall:[[5.1,8.4,0],[7.3,.3,0]],mandir:[[4.9,3.3,-5.0],[8.4,1.7,-6.25]],plan:[[0,46,.01],[0,0,0]]};
+const VIEWS={aerial:[[27,21,29],[0,2,0]],court:[[5.6,6.4,6.2],[-.6,1.4,-.8]],front:[[21.5,3.4,10],[8,2.8,-.5]],west:[[-27,9,-15],[-7,3.6,0]],pond:[[12.9,3.1,-.6],[14.2,.2,-6.6]],upper:[[4,9.5,19],[-6.5,5.6,2.5]],hall:[[5.1,8.4,0],[7.3,.3,0]],mandir:[[4.9,3.3,-5.0],[8.4,1.7,-6.25]],plan:[[0,46,.01],[0,0,0]]};
 let tw=null;
 function go(v,instant){const [p,t]=VIEWS[v];document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   st.min=['court','front','west','pond','mandir','hall'].includes(v);
