@@ -6,3 +6,5 @@ A modern home for a composite Indian climate (about 22°N), built around an open
 - `aangan-house.glb` is the same model as a glTF binary. It opens in Blender, Windows 3D Viewer, SketchUp (with a glTF importer) or https://gltf-viewer.donmccurdy.com. The units are metres, and north is -Z.
 
 Footprint 18 × 16 m, 324 m² (about 3,490 sq ft) built-up, 4 bedrooms plus a study. This is a concept design, not a construction drawing.
+
+Rendering: physically based sky with image-based lighting, 4K sun shadows, procedural plaster, brick, stone, teak, grass and asphalt textures, alpha-mapped leaf foliage, window grills, downpipes, a sliding gate, compound-wall pillars and neighbouring houses for context. For photoreal stills, import the GLB into D5 Render, Twinmotion, Lumion or Blender (Cycles).
